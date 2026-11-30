@@ -14,12 +14,12 @@ export function About() {
       id="about-detail"
       eyebrow="About"
       title="About"
-      intro="I study computer science at San José State University, with graduation expected in May 2027."
+      intro="My work asks how software can retrieve, retain and act on information reliably."
     >
       <div className="about-grid">
         <div className="prose">
-          <p>My projects include a collaborative AI workspace, a workplace-safety prototype and experimental studies of agent memory and financial forecasting.</p>
-          <p>I have worked in manufacturing IT and data analytics, and teach programming and machine learning as an undergraduate teaching assistant and Head CS Tutor.</p>
+          <p>Building Parallel, a collaborative workspace for teams, made persistent context a practical engineering problem: useful information lives across conversations, documents and code. That work led me to ask what happens when an agent retains information after its source is wrong or removed. MemoryFence studies that question through controlled experiments on provenance and deletion.</p>
+          <p>My other work includes empirical evaluation of financial forecasting models and SafetyLens, a team-built workplace safety prototype. At San José State University, I teach programming and machine learning and mentor tutors. Industry internships in manufacturing IT and data analytics have grounded my work in operational systems and real constraints.</p>
         </div>
         <aside className="interest-panel" aria-label="Interests">
           <h3>Interests</h3>

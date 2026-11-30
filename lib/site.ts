@@ -1,15 +1,14 @@
 export const site = {
   name: "Yug More",
-  title: "Yug More | Software Engineer & Computer Science Student",
+  title: "Yug Amol More | Computer Science, AI & Research",
   description:
-    "Yug More is a Computer Science student at San José State University building software across AI, full-stack engineering, and real-world systems.",
+    "Yug Amol More studies computer science at San José State University, building AI systems and researching agent memory security, machine learning and reliable software.",
   email: "yugmore20@gmail.com",
   github: "https://github.com/Yug-More",
   linkedin: "https://www.linkedin.com/in/yugmore13",
   location: "San José, California",
   school: "San José State University",
   degree: "Bachelor of Science in Computer Science",
-  graduation: "Expected May 2027",
 } as const;
 
 export const nav = [

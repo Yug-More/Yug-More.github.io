@@ -25,7 +25,6 @@ export function Education() {
           </p>
         </div>
         <div>
-          <p>{site.graduation}</p>
           <p>{site.location}</p>
         </div>
       </article>
