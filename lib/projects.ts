@@ -114,7 +114,7 @@ export const projects: Project[] = [
       { label: "YC Application Pitch", url: "https://www.youtube.com/watch?v=BCP2kmdBVRU", kind: "video" },
     ],
     recognition:
-      "Official Grand Winner at TRAE Friends @ Silicon Valley (Dec 2025); 2nd Place ($5,000) at Scoop AI Hackathon (Nov 2025); Two track awards (Best Use of Composio & Best Voice Agent using Plivo) at Continual Learning Hackathon (Feb 2026).",
+      "Official Grand Winner at the TRAE Friends Hackathon (Dec 2025); 2nd Place ($5,000) at Scoop AI Hackathon (Nov 2025); Two track awards (Best Use of Composio & Best Voice Agent using Plivo) at Continual Learning Hackathon (Feb 2026).",
     role: contributions["parallel"].detail,
     stack: "React 19 · Vite · FastAPI · SQLAlchemy · Alembic · SQLite / PostgreSQL",
     problem:

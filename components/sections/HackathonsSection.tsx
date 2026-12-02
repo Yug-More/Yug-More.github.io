@@ -59,7 +59,7 @@ export function HackathonsSection() {
                     View details {ev.gallery.length > 1 ? `(${ev.gallery.length} photos)` : "+"}
                   </button>
 
-                  {ev.projectSlug && (
+                  {ev.projectSlug && ev.projectName && (
                     <Link href={`/projects/${ev.projectSlug}/`} className="inline-link">
                       {ev.projectName} →
                     </Link>
@@ -89,9 +89,9 @@ export function HackathonsSection() {
             <p>San José State University · Computer Science · Green Star Award</p>
           </article>
           <article className="award-mini">
-            <span className="award-mini-place">Incubator Completion</span>
+            <span className="award-mini-place">Finalist</span>
             <h3>SJSU SpartUp Incubator</h3>
-            <p>Certificate of Completion · March 2026</p>
+            <p>Student entrepreneurship program · Spring 2026</p>
           </article>
         </div>
       </div>
@@ -100,13 +100,15 @@ export function HackathonsSection() {
         open={Boolean(selected)}
         onClose={() => setSelected(null)}
         title={selected?.name ?? ""}
-        subtitle={selected ? `${selected.date} · ${selected.location}` : undefined}
+        subtitle={selected ? [selected.date, selected.location].filter(Boolean).join(" · ") : undefined}
       >
         {selected && (
           <>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
               <span className="pill">{selected.awardSummary}</span>
-              <span className="pill pill-outline">Project: {selected.projectName}</span>
+              {selected.projectName && (
+                <span className="pill pill-outline">Project: {selected.projectName}</span>
+              )}
             </div>
 
             <MediaGallery key={selected.id} images={selected.gallery} />
@@ -115,23 +117,31 @@ export function HackathonsSection() {
               <ClickToLoadVideo key={v.id} video={v} compact />
             ))}
 
-            <div className="modal-section">
-              <h4>What We Built</h4>
-              <p>{selected.whatWeBuilt}</p>
-            </div>
+            {selected.whatWeBuilt && (
+              <div className="modal-section">
+                <h4>What We Built</h4>
+                <p>{selected.whatWeBuilt}</p>
+              </div>
+            )}
 
-            <div className="modal-section">
-              <h4>My Contributions</h4>
-              <p>{selected.myContributions}</p>
-              {selected.verificationNote && (
-                <p style={{ marginTop: "0.45rem", fontSize: "0.84rem", color: "var(--muted)" }}>
-                  Verification note: {selected.verificationNote}
-                </p>
-              )}
-            </div>
+            {(selected.myContributions || selected.verificationNote) && (
+              <div className="modal-section">
+                {selected.myContributions && (
+                  <>
+                    <h4>My Contributions</h4>
+                    <p>{selected.myContributions}</p>
+                  </>
+                )}
+                {selected.verificationNote && (
+                  <p style={{ marginTop: "0.45rem", fontSize: "0.84rem", color: "var(--muted)" }}>
+                    Verification note: {selected.verificationNote}
+                  </p>
+                )}
+              </div>
+            )}
 
             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.65rem" }}>
-              {selected.projectSlug && (
+              {selected.projectSlug && selected.projectName && (
                 <Link
                   href={`/projects/${selected.projectSlug}/`}
                   className="btn btn-primary"

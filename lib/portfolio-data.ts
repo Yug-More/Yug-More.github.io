@@ -9,7 +9,7 @@ export type MediaAsset = {
   src: string;
   alt: string;
   caption: string;
-  aspect: "16/10" | "4/3" | "3/2" | "16/9" | "3/4" | "auto";
+  aspect: "16/10" | "4/3" | "3/2" | "16/9" | "3/4" | "1/1" | "auto";
   fit?: "cover" | "contain";
   objectPosition?: string;
   eventId?: string;
@@ -47,14 +47,14 @@ export type HackathonEvent = {
   id: string;
   name: string;
   date: string;
-  location: string;
+  location?: string;
   projectSlug?: string;
-  projectName: string;
+  projectName?: string;
   awardSummary: string;
   awardTier: "winner" | "finalist" | "track" | "build";
   shortDescription: string;
-  whatWeBuilt: string;
-  myContributions: string;
+  whatWeBuilt?: string;
+  myContributions?: string;
   cover: MediaAsset;
   gallery: MediaAsset[];
   videos?: VideoEmbed[];
@@ -84,7 +84,7 @@ export type ProfessionalExperience = {
   highlights: string[];
   workflowSteps?: { step: string; detail: string }[];
   stack: string[];
-  photo?: MediaAsset;
+  photos?: MediaAsset[];
 };
 
 export type TeachingRole = {
@@ -113,6 +113,8 @@ export type BeyondItem = {
   summary: string;
   details: string[];
   photo?: MediaAsset;
+  gallery?: MediaAsset[];
+  splitCover?: boolean;
   containCover?: boolean;
   links?: ExternalLink[];
 };
@@ -346,12 +348,12 @@ export const milestones: TimelineMilestone[] = [
     date: "Nov 2025",
     sortOrder: 7,
     title: "2nd Place ($5,000) · Scoop AI",
-    organization: "Scoop AI · Berkeley",
+    organization: "Scoop AI · Santa Clara",
     orgCode: "SCP",
     category: "Hackathon",
     shortSummary: "Parallel placed 2nd and won $5,000 at Scoop AI Hackathon.",
     details: [
-      "Co-built and pitched Parallel—a shared workspace pairing teams with bounded AI agents—earning 2nd Place and a $5,000 prize on November 23, 2025.",
+      "Co-built and pitched Parallel—a shared workspace pairing teams with bounded AI agents—earning 2nd Place and a $5,000 prize at the two-day Scoop AI Hackathon Silicon Valley Bowl (November 22–23, 2025).",
     ],
     projectSlug: "parallel",
     eventId: "scoop-ai",
@@ -361,7 +363,7 @@ export const milestones: TimelineMilestone[] = [
     id: "ms-trae-cyber",
     date: "Dec 2025",
     sortOrder: 8,
-    title: "Grand Winner · TRAE Friends",
+    title: "Official Winner · TRAE Friends Hackathon",
     organization: "TRAE · Cyber Hacks",
     orgCode: "TR",
     category: "Hackathon",
@@ -410,14 +412,14 @@ export const milestones: TimelineMilestone[] = [
     id: "ms-spring-2026",
     date: "Spring 2026",
     sortOrder: 11,
-    title: "ML TA & SpartUp Incubator",
+    title: "ML TA & SpartUp Finalist",
     organization: "CS 171 · SJSU SpartUp",
     orgCode: "ML",
     category: "Teaching",
-    shortSummary: "Taught CS 171 ML and completed SpartUp Incubator.",
+    shortSummary: "Taught CS 171 ML and was a SpartUp Incubator finalist.",
     details: [
       "Served as Undergraduate Teaching Assistant for CS 171 (Machine Learning) for ~80 students.",
-      "Completed the SJSU SpartUp Incubator cohort (certificate dated March 8, 2026).",
+      "Named a finalist in the SJSU SpartUp Incubator, a student entrepreneurship program covering ideation, prototyping, planning, and fundraising.",
     ],
     link: { label: "SpartUp & beyond", href: "/#beyond" },
   },
@@ -539,7 +541,7 @@ export const hackathonEvents: HackathonEvent[] = [
   },
   {
     id: "trae-friends",
-    name: "Meet the Vibes with TRAE Friends @ Silicon Valley",
+    name: "TRAE Friends Hackathon",
     date: "December 2025",
     location: "Plug and Play Tech Center, Sunnyvale",
     projectSlug: "parallel",
@@ -547,45 +549,45 @@ export const hackathonEvents: HackathonEvent[] = [
     awardSummary: "1st Place · Official Grand Winner",
     awardTier: "winner",
     shortDescription:
-      "Pitch and live product demo of Parallel's collaborative AI workspace, awarded Official Grand Winner at Plug and Play.",
+      "Pitched and demoed Parallel's collaborative AI workspace at Meet the Vibes with TRAE Friends @ Silicon Valley and was named Official Winner.",
     whatWeBuilt:
       "A live team workspace integrating shared project conversations, task tracking, persistent context, and bounded agent workflows.",
     myContributions:
       "Led frontend product architecture, demo choreography, and live presentation alongside teammates Sean Aminov, Severin Spagnola, and Nayab Hossain.",
     cover: {
       id: "trae-cover",
-      src: "/images/hackathons/trae-friends/trae-winner.webp",
-      alt: "Parallel team on stage at Plug and Play with TRAE Official Winner screen behind them",
-      caption: "On stage as Official Winner for Parallel at TRAE Friends @ Silicon Valley (Plug and Play, Sunnyvale).",
+      src: "/images/hackathons/trae-friends/trae-official-winner.webp",
+      alt: "Four teammates holding an Official Winner card in front of a screen showing Parallel's project listing",
+      caption: "Parallel team holding the Official Winner card at the TRAE Friends Hackathon, with Parallel's project listing on the screen behind them.",
       aspect: "4/3",
       fit: "cover",
-      objectPosition: "center 35%",
+      objectPosition: "center 40%",
       eventId: "trae-friends",
     },
     gallery: [
       {
         id: "trae-gal-1",
-        src: "/images/hackathons/trae-friends/trae-winner.webp",
-        alt: "Parallel team recognized as TRAE Official Winner on stage",
-        caption: "Screen displaying TRAE Official Winner with Parallel's interface at Plug and Play.",
-        aspect: "3/2",
+        src: "/images/hackathons/trae-friends/trae-official-winner.webp",
+        alt: "Four teammates holding an Official Winner card in front of a screen showing Parallel's project listing",
+        caption: "Parallel team holding the Official Winner card, with Parallel's project listing on the screen behind them.",
+        aspect: "4/3",
         fit: "contain",
         eventId: "trae-friends",
       },
       {
         id: "trae-gal-2",
-        src: "/images/hackathons/trae-friends/trae-banner.webp",
-        alt: "Team standing in front of the TRAE Friends Silicon Valley banner",
-        caption: "Team in front of the TRAE Friends banner after the pitch competition.",
-        aspect: "3/2",
+        src: "/images/hackathons/trae-friends/trae-friends-banner.webp",
+        alt: "Four teammates standing in front of the TRAE Friends banner",
+        caption: "Team in front of the TRAE Friends banner at the event.",
+        aspect: "16/9",
         fit: "contain",
         eventId: "trae-friends",
       },
       {
         id: "trae-gal-3",
-        src: "/images/hackathons/trae-friends/trae-stage.webp",
-        alt: "Parallel pitch presentation on stage at Plug and Play",
-        caption: "Pitching Parallel on stage during the TRAE Friends Silicon Valley showcase.",
+        src: "/images/hackathons/trae-friends/trae-pitch-stage.webp",
+        alt: "Team members presenting Parallel to the audience at the TRAE Friends Hackathon",
+        caption: "Team presenting Parallel during the TRAE Friends Hackathon.",
         aspect: "16/9",
         fit: "contain",
         eventId: "trae-friends",
@@ -601,51 +603,42 @@ export const hackathonEvents: HackathonEvent[] = [
     id: "scoop-ai",
     name: "Scoop AI Hackathon Silicon Valley Bowl",
     date: "November 22–23, 2025",
-    location: "Berkeley, California",
+    location: "Santa Clara, California",
     projectSlug: "parallel",
     projectName: "Parallel",
     awardSummary: "2nd Place · $5,000 Prize",
     awardTier: "winner",
     shortDescription:
-      "48-hour build in Berkeley where Parallel won 2nd Place and a $5,000 prize among Silicon Valley Bowl teams.",
+      "Two-day build where Parallel placed 2nd and received a $5,000 prize among Silicon Valley Bowl teams.",
     whatWeBuilt:
       "Initial multi-user workspace pairing collaborators with AI assistants that maintain shared room context and translate conversation into structured tasks.",
     myContributions:
-      "Designed and built the frontend interface, shaped product workflows, and co-presented the live stage demo.",
+      "Designed and built the frontend interface, shaped product workflows, and co-presented the live demo.",
     cover: {
       id: "scoop-cover",
-      src: "/images/hackathons/scoop-ai/scoop-check.webp",
-      alt: "Team holding the $5,000 2nd place novelty check awarded to Parallel at Scoop AI Hackathon",
-      caption: "Holding the $5,000 2nd Place check for Parallel at Scoop AI Hackathon (Nov 23, 2025).",
+      src: "/images/hackathons/scoop-ai/scoop-prize-check.webp",
+      alt: "Five people with a Scoop AI Hackathon prize check made out to team Parallel for 5,000",
+      caption: "Parallel team with the Scoop AI Hackathon prize check (Team: Parallel, Prize: 5,000).",
       aspect: "4/3",
       fit: "cover",
-      objectPosition: "center 30%",
+      objectPosition: "center 50%",
       eventId: "scoop-ai",
     },
     gallery: [
       {
         id: "scoop-gal-1",
-        src: "/images/hackathons/scoop-ai/scoop-check.webp",
-        alt: "Team with the $5,000 Scoop AI Hackathon check made out to Parallel",
-        caption: "$5,000 2nd Place check awarded to Parallel on November 23, 2025.",
-        aspect: "16/9",
-        fit: "contain",
-        eventId: "scoop-ai",
-      },
-      {
-        id: "scoop-gal-2",
-        src: "/images/hackathons/scoop-ai/scoop-stage.webp",
-        alt: "Team presenting Parallel on stage at Scoop AI Hackathon",
-        caption: "Team introducing Parallel's collaborative AI workspace on stage in Berkeley (Nov 22, 2025).",
+        src: "/images/hackathons/scoop-ai/scoop-prize-check.webp",
+        alt: "Five people with a Scoop AI Hackathon prize check made out to team Parallel for 5,000",
+        caption: "Parallel team with the Scoop AI Hackathon prize check (Team: Parallel, Prize: 5,000).",
         aspect: "3/2",
         fit: "contain",
         eventId: "scoop-ai",
       },
       {
-        id: "scoop-gal-3",
-        src: "/images/hackathons/scoop-ai/scoop-demo.webp",
-        alt: "Live podium demonstration of Parallel at Scoop AI Hackathon",
-        caption: "Live product demonstration at the podium during Scoop AI Hackathon.",
+        id: "scoop-gal-2",
+        src: "/images/hackathons/scoop-ai/scoop-whiteboard.webp",
+        alt: "Three teammates sketching an architecture on a whiteboard beside a Scoop AI Hackathon developer guidebook poster",
+        caption: "Planning at the whiteboard during the Scoop AI Hackathon.",
         aspect: "3/2",
         fit: "contain",
         eventId: "scoop-ai",
@@ -724,30 +717,30 @@ export const hackathonEvents: HackathonEvent[] = [
       "Collaborated across full-stack product workflows, frontend integration, and Snowflake Cortex / multi-agent pitch presentation.",
     cover: {
       id: "snowflake-cover",
-      src: "/images/hackathons/snowflake/snowflake-team.webp",
-      alt: "Team standing in front of Snowflake backdrop during Llama Lounge Hackathon",
-      caption: "Team at the Llama Lounge Hackathon hosted at Snowflake (Feb 2026), where Orq was built.",
+      src: "/images/hackathons/snowflake/snowflake-presenting.webp",
+      alt: "Two presenters standing at the front of a meeting room with the Snowflake polar-bear mascot on the wall",
+      caption: "Presenting at a Snowflake office; the Snowflake mascot is visible on the wall.",
       aspect: "4/3",
       fit: "cover",
-      objectPosition: "center 30%",
+      objectPosition: "20% center",
       eventId: "snowflake-llama-lounge",
     },
     gallery: [
       {
         id: "snowflake-gal-1",
-        src: "/images/hackathons/snowflake/snowflake-team.webp",
-        alt: "Team posing in front of Snowflake logo wall",
-        caption: "Team at Snowflake during the Llama Lounge Hackathon.",
-        aspect: "4/3",
+        src: "/images/hackathons/snowflake/snowflake-presenting.webp",
+        alt: "Two presenters standing at the front of a meeting room with the Snowflake polar-bear mascot on the wall",
+        caption: "Presenting at a Snowflake office; the Snowflake mascot is visible on the wall.",
+        aspect: "3/2",
         fit: "contain",
         eventId: "snowflake-llama-lounge",
       },
       {
         id: "snowflake-gal-2",
-        src: "/images/hackathons/snowflake/snowflake-table.webp",
-        alt: "Team working at a table in front of Snowflake backdrop",
-        caption: "Building Orq at Snowflake during the Llama Lounge Hackathon.",
-        aspect: "16/9",
+        src: "/images/hackathons/snowflake/snowflake-demo-table.webp",
+        alt: "A presenter leaning over a laptop at a conference table beside the Snowflake polar-bear mascot",
+        caption: "Walking through a live demo at a conference table at Snowflake's office.",
+        aspect: "3/2",
         fit: "contain",
         eventId: "snowflake-llama-lounge",
       },
@@ -755,7 +748,7 @@ export const hackathonEvents: HackathonEvent[] = [
     links: [
       { label: "Orq GitHub repository", url: "https://github.com/SeanAminov/Orq", kind: "github" },
     ],
-    verificationNote: "Verified via SeanAminov/Orq README (created Feb 27, 2026). Separate from SafetyLens and The Executable World. Competition placement awaits owner confirmation.",
+    verificationNote: "Event and project verified via the SeanAminov/Orq README (created Feb 27, 2026). Competition placement awaits owner confirmation.",
   },
   {
     id: "sjsu-ibm",
@@ -774,39 +767,30 @@ export const hackathonEvents: HackathonEvent[] = [
       "Co-built the advising workflows, presented the solution to IBM hackathon judges, and delivered the stage demonstration.",
     cover: {
       id: "ibm-cover",
-      src: "/images/hackathons/sjsu-ibm/ibm-podium.webp",
-      alt: "Yug More presenting AdvisrAI at the SJSU × IBM Watson Orchestrate Hackathon podium",
-      caption: "Presenting AdvisrAI at the SJSU × IBM Watson Orchestrate Hackathon (Oct 2025).",
+      src: "/images/hackathons/sjsu-ibm/ibm-team-wall.webp",
+      alt: "Group of eight standing in front of the IBM logo wall at the SJSU × IBM Watson Orchestrate Hackathon",
+      caption: "Team in front of the IBM logo wall at the SJSU × IBM Watson Orchestrate Hackathon (October 2025).",
       aspect: "4/3",
       fit: "cover",
-      objectPosition: "center 25%",
+      objectPosition: "center 40%",
       eventId: "sjsu-ibm",
     },
     gallery: [
       {
         id: "ibm-gal-1",
-        src: "/images/hackathons/sjsu-ibm/ibm-podium.webp",
-        alt: "Yug More speaking at the SJSU × IBM podium",
-        caption: "Presenting the AdvisrAI architecture and advising flow.",
-        aspect: "16/9",
+        src: "/images/hackathons/sjsu-ibm/ibm-team-wall.webp",
+        alt: "Group of eight standing in front of the IBM logo wall at the SJSU × IBM Watson Orchestrate Hackathon",
+        caption: "Team in front of the IBM logo wall at the SJSU × IBM Watson Orchestrate Hackathon.",
+        aspect: "4/3",
         fit: "contain",
         eventId: "sjsu-ibm",
       },
       {
         id: "ibm-gal-2",
-        src: "/images/hackathons/sjsu-ibm/ibm-stage.webp",
-        alt: "AdvisrAI slide on stage with IBM and SJSU branding",
-        caption: "Stage presentation showing AdvisrAI personalized academic advisor slides.",
-        aspect: "3/2",
-        fit: "contain",
-        eventId: "sjsu-ibm",
-      },
-      {
-        id: "ibm-gal-3",
-        src: "/images/hackathons/sjsu-ibm/ibm-team.webp",
-        alt: "AdvisrAI team on stage at SJSU × IBM event",
-        caption: "Team Q&A on stage at the SJSU × IBM Watson Hackathon.",
-        aspect: "4/3",
+        src: "/images/hackathons/sjsu-ibm/ibm-advisrai-stage.webp",
+        alt: "Team lined up beside an AdvisrAI presentation slide on stage with IBM signage",
+        caption: "AdvisrAI stage presentation with the team lined up beside the slide.",
+        aspect: "16/9",
         fit: "contain",
         eventId: "sjsu-ibm",
       },
@@ -829,6 +813,37 @@ export const hackathonEvents: HackathonEvent[] = [
     ],
     verificationNote: "Historical portfolio noted 2nd place among 63 selected participants; awaiting primary organizer confirmation before displaying placement publicly.",
   },
+  {
+    id: "daytona-hackathon",
+    name: "Daytona Hackathon",
+    date: "November 2025",
+    awardSummary: "Participant",
+    awardTier: "build",
+    shortDescription:
+      "Joined fellow builders at the Daytona Hackathon, a sponsor-backed AI builder event.",
+    cover: {
+      id: "daytona-cover",
+      src: "/images/hackathons/daytona/daytona-sponsor-backdrop.webp",
+      alt: "Three hackathon participants standing in front of the Daytona sponsor backdrop listing Anthropic, AWS, Brex, ElevenLabs, and other sponsors",
+      caption: "At the Daytona Hackathon, in front of the Daytona sponsor backdrop.",
+      aspect: "4/3",
+      fit: "cover",
+      objectPosition: "center 40%",
+      eventId: "daytona-hackathon",
+    },
+    gallery: [
+      {
+        id: "daytona-gal-1",
+        src: "/images/hackathons/daytona/daytona-sponsor-backdrop.webp",
+        alt: "Three hackathon participants standing in front of the Daytona sponsor backdrop listing Anthropic, AWS, Brex, ElevenLabs, and other sponsors",
+        caption: "At the Daytona Hackathon, in front of the Daytona sponsor backdrop.",
+        aspect: "4/3",
+        fit: "contain",
+        eventId: "daytona-hackathon",
+      },
+    ],
+    links: [],
+  },
 ];
 
 export const awards: Award[] = [
@@ -844,7 +859,7 @@ export const awards: Award[] = [
   {
     id: "award-trae",
     eventId: "trae-friends",
-    title: "Meet the Vibes with TRAE Friends @ Silicon Valley",
+    title: "TRAE Friends Hackathon",
     placement: "1st Place · Official Grand Winner",
     projectName: "Parallel",
     date: "December 2025",
@@ -893,15 +908,26 @@ export const experiences: ProfessionalExperience[] = [
       { step: "Review (UAT)", detail: "Test representative labels and digital quality collection plans directly with plant production teams." },
     ],
     stack: ["Oracle", "SQL", "MySQL", "JavaScript", "CODESOFT", "Loftware", "Airbyte", "Paylocity", "HubSpot", "Postman"],
-    photo: {
-      id: "ll-plant-photo",
-      src: "/images/experience/ll-products/ll-products-plant.webp",
-      alt: "Yug More wearing safety glasses and high-visibility vest inside an L&L Products manufacturing facility",
-      caption: "On-site during the Summer 2026 IT internship at L&L Products in Romeo, Michigan.",
-      aspect: "3/4",
-      fit: "cover",
-      objectPosition: "center 18%",
-    },
+    photos: [
+      {
+        id: "ll-entrance-photo",
+        src: "/images/experience/ll-products/ll-products-entrance.webp",
+        alt: "Seven people standing in front of the L&L Products entrance sign and flag",
+        caption: "At the L&L Products entrance sign during the Summer 2026 IT internship.",
+        aspect: "16/10",
+        fit: "cover",
+        objectPosition: "center 50%",
+      },
+      {
+        id: "ll-interns-photo",
+        src: "/images/experience/ll-products/ll-products-interns.webp",
+        alt: "Group photo of about twenty people in front of large windows beneath the L&L Products logo",
+        caption: "Group photo at L&L Products during the Summer 2026 internship.",
+        aspect: "1/1",
+        fit: "cover",
+        objectPosition: "center 50%",
+      },
+    ],
   },
   {
     id: "prabha-engineering",
@@ -975,45 +1001,65 @@ export const leadershipRoles: LeadershipExperience[] = [
 export const beyondItems: BeyondItem[] = [
   {
     id: "spartup-incubator",
-    title: "SpartUp Incubator",
+    title: "SpartUp Incubator Finalist",
     category: "Student Entrepreneurship",
-    date: "Spring 2026 (Completed March 2026)",
+    date: "Spring 2026",
     summary:
-      "Completed the SJSU SpartUp Incubator program, sharpening product discovery, user validation, and pitch delivery with fellow student builders.",
+      "Recognized as a finalist in SJSU's SpartUp Incubator, a student entrepreneurship program covering ideation, prototyping, planning, and fundraising.",
     details: [
-      "Awarded the SJSU SpartUp Incubator Certificate of Completion (March 8, 2026).",
+      "Photographed with a fellow finalist holding FINALIST certificates in front of the SJSU SpartUp Incubator banner.",
       "Practiced customer discovery, iterative scoping, and technical demo storytelling alongside coursework and hackathons.",
     ],
-    containCover: true,
     photo: {
-      id: "spartup-cert-photo",
-      src: "/images/beyond/spartup-certificate.webp",
-      alt: "Yug More and teammates holding SJSU SpartUp Incubator Certificates of Completion",
-      caption: "Receiving the SpartUp Incubator Certificate of Completion at San José State University (March 2026).",
-      aspect: "4/3",
-      fit: "contain",
+      id: "spartup-finalist-photo",
+      src: "/images/beyond/spartup/spartup-finalist.webp",
+      alt: "Two students holding FINALIST certificates on either side of the SJSU SpartUp Incubator banner on a stage",
+      caption: "Holding SpartUp Incubator FINALIST certificates in front of the SJSU SpartUp Incubator banner.",
+      aspect: "3/4",
+      fit: "cover",
+      objectPosition: "center 56%",
     },
   },
   {
     id: "yc-visit",
-    title: "Y Combinator Visit & Application",
+    title: "Y Combinator",
     category: "Startup Ecosystem",
-    date: "Spring 2026",
+    date: "March 2026",
     summary:
-      "Visited Y Combinator during Bay Area builder events and submitted Parallel's Spring 2026 application video (ecosystem exposure and application only—no acceptance implied).",
+      "At Y Combinator for the YC × Google DeepMind: Multimodal Frontier Hackathon. Separately, Parallel's Spring 2026 YC application video (an application only; no acceptance implied).",
     details: [
-      "Attended Bay Area builder gatherings at Y Combinator alongside fellow student founders.",
-      "Co-presented Parallel's 1-minute Spring 2026 YC application video with Sean Aminov.",
+      "Speaking at the YC × Google DeepMind: Multimodal Frontier Hackathon, as shown on the venue screen.",
+      "Photographed beside the Y Combinator sign during a March 2026 visit.",
+      "Co-presented Parallel's 1-minute Spring 2026 YC application video with Sean Aminov. This was an application submission; it does not imply acceptance into Y Combinator.",
     ],
     photo: {
-      id: "yc-visit-photo",
-      src: "/images/beyond/yc-visit.webp",
-      alt: "Yug More and teammates standing by the orange Y Combinator sign during a Bay Area visit",
-      caption: "Visiting Y Combinator in the Bay Area during a student/builder event (ecosystem visit, not program acceptance).",
+      id: "yc-sign-photo",
+      src: "/images/beyond/yc/yc-sign.webp",
+      alt: "Yug More standing beside the red Y Combinator sign",
+      caption: "Beside the Y Combinator sign (March 2026 visit).",
       aspect: "4/3",
       fit: "cover",
-      objectPosition: "center 30%",
+      objectPosition: "center 35%",
     },
+    gallery: [
+      {
+        id: "yc-sign-photo",
+        src: "/images/beyond/yc/yc-sign.webp",
+        alt: "Yug More standing beside the red Y Combinator sign",
+        caption: "Beside the Y Combinator sign (March 2026 visit).",
+        aspect: "4/3",
+        fit: "cover",
+        objectPosition: "center 35%",
+      },
+      {
+        id: "yc-deepmind-photo",
+        src: "/images/beyond/yc/yc-deepmind-hackathon.webp",
+        alt: "Yug More speaking beside a screen reading YC x Google DeepMind: Multimodal Frontier Hackathon",
+        caption: "Speaking at the YC × Google DeepMind: Multimodal Frontier Hackathon at Y Combinator (March 2026).",
+        aspect: "3/4",
+        fit: "contain",
+      },
+    ],
     links: [
       { label: "Watch YC application pitch", url: "https://www.youtube.com/watch?v=BCP2kmdBVRU", kind: "video" },
     ],
@@ -1022,13 +1068,43 @@ export const beyondItems: BeyondItem[] = [
     id: "industry-visits",
     title: "Google & Meta Industry Visits",
     category: "ACM Industry Exposure",
-    date: "2025 – 2026",
+    date: "Nov 2025 – Mar 2026",
     summary:
-      "Participated in Bay Area campus-to-industry exposure visits through SJSU ACM—helping lead a Google visit with Waymo autonomous-vehicle exposure and visiting Meta (industry visits only, not employment).",
+      "Campus visits to Google and Meta through SJSU ACM, including a Google visit with Waymo autonomous-vehicle exposure (industry visits only, not employment).",
     details: [
       "Connected SJSU computer science students with working engineers and applied systems teams in Silicon Valley.",
-      "Helped coordinate ACM's Google campus visit, including exposure to Waymo autonomous systems, alongside a Meta campus visit.",
-      "Note: Authentic visit photos from the original archive were not available during this rebuild and will be added once verified.",
+      "Helped coordinate ACM's Google campus visit, including exposure to Waymo autonomous systems, alongside a Meta campus tour.",
+      "These were visits for industry exposure only; they do not indicate employment at either company.",
+    ],
+    splitCover: true,
+    photo: {
+      id: "google-visit-photo",
+      src: "/images/beyond/industry-visits/google-bay-view.webp",
+      alt: "Yug More standing under the Google logo and a Welcome to Bay View sign",
+      caption: "Google visit: under the \"Welcome to Bay View\" sign (November 2025).",
+      aspect: "3/4",
+      fit: "cover",
+      objectPosition: "center 55%",
+    },
+    gallery: [
+      {
+        id: "google-visit-photo",
+        src: "/images/beyond/industry-visits/google-bay-view.webp",
+        alt: "Yug More standing under the Google logo and a Welcome to Bay View sign",
+        caption: "Google visit: under the \"Welcome to Bay View\" sign (November 2025).",
+        aspect: "3/4",
+        fit: "cover",
+        objectPosition: "center 55%",
+      },
+      {
+        id: "meta-tour-photo",
+        src: "/images/beyond/industry-visits/meta-campus.webp",
+        alt: "Yug More standing in front of the Meta logo and 1 Hacker Way campus sign",
+        caption: "Meta campus tour: in front of the 1 Hacker Way sign (March 2026).",
+        aspect: "4/3",
+        fit: "cover",
+        objectPosition: "6% center",
+      },
     ],
   },
   {
@@ -1182,9 +1258,9 @@ export const secondaryProjects: SecondaryProject[] = [
       },
       {
         id: "advisrai-gal-2",
-        src: "/images/hackathons/sjsu-ibm/ibm-podium.webp",
-        alt: "Yug More presenting AdvisrAI at SJSU × IBM",
-        caption: "Presenting AdvisrAI to hackathon judges at SJSU.",
+        src: "/images/hackathons/sjsu-ibm/ibm-advisrai-stage.webp",
+        alt: "Team lined up beside an AdvisrAI presentation slide on stage with IBM signage",
+        caption: "AdvisrAI stage presentation at the SJSU × IBM Watson Orchestrate Hackathon.",
         aspect: "16/9",
         fit: "contain",
       },
@@ -1250,10 +1326,10 @@ export const secondaryProjects: SecondaryProject[] = [
       },
       {
         id: "orq-gal-2",
-        src: "/images/hackathons/snowflake/snowflake-team.webp",
-        alt: "Team at Llama Lounge Hackathon at Snowflake",
-        caption: "Team at Snowflake during the February 2026 Llama Lounge Hackathon.",
-        aspect: "4/3",
+        src: "/images/hackathons/snowflake/snowflake-presenting.webp",
+        alt: "Two presenters standing at the front of a meeting room with the Snowflake polar-bear mascot on the wall",
+        caption: "Presenting at a Snowflake office; the Snowflake mascot is visible on the wall.",
+        aspect: "3/2",
         fit: "contain",
       },
     ],

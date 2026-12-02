@@ -73,7 +73,7 @@ export default function Resume() {
             <Link href="/projects/parallel/" className="inline-link">
               <strong>Parallel</strong>
             </Link>{" "}
-            — Shared project workspace uniting lexical retrieval, persistent memory, and owner-approved bounded agents (React, FastAPI, SQLAlchemy). Official Grand Winner at TRAE Friends @ Silicon Valley (Dec 2025); 2nd Place ($5,000) at Scoop AI Hackathon (Nov 2025); two track awards at Continual Learning Hackathon (Feb 2026).
+            — Shared project workspace uniting lexical retrieval, persistent memory, and owner-approved bounded agents (React, FastAPI, SQLAlchemy). Official Grand Winner at the TRAE Friends Hackathon (Dec 2025); 2nd Place ($5,000) at Scoop AI Hackathon (Nov 2025); two track awards at Continual Learning Hackathon (Feb 2026).
           </p>
           <p>
             <Link href="/projects/safetylens/" className="inline-link">
@@ -114,7 +114,7 @@ export default function Resume() {
             <strong>Undergraduate Teaching Assistant · SJSU</strong> (Python CS 46A Jan 2024 – Present · Java CS 46B Fall 2025 · Machine Learning CS 171 Spring 2026)
           </p>
           <p>
-            SpartUp Incubator Certificate of Completion (Mar 2026) · Peer Connections Mentor · Resident Advisor (Jul 2024 – May 2026) · Lead Organizer, Cyber Hacks 2025
+            SpartUp Incubator Finalist (Spring 2026) · Peer Connections Mentor · Resident Advisor (Jul 2024 – May 2026) · Lead Organizer, Cyber Hacks 2025
           </p>
         </section>
 

@@ -102,7 +102,7 @@ export function validatePortfolioData(publicDir = path.join(process.cwd(), "publ
   for (const ev of hackathonEvents) {
     checkUniqueId("event", ev.id);
     checkPublicAsset(`event:${ev.id}.cover`, ev.cover.src);
-    checkCopy(`event:${ev.id}`, `${ev.name} ${ev.shortDescription} ${ev.whatWeBuilt}`);
+    checkCopy(`event:${ev.id}`, `${ev.name} ${ev.shortDescription} ${ev.whatWeBuilt ?? ""}`);
     if (ev.projectSlug && !projectSlugs.has(ev.projectSlug)) {
       errors.push(`Event ${ev.id} references unknown project slug: ${ev.projectSlug}`);
     }
@@ -122,8 +122,8 @@ export function validatePortfolioData(publicDir = path.join(process.cwd(), "publ
   for (const ex of experiences) {
     checkUniqueId("experience", ex.id);
     checkCopy(`experience:${ex.id}`, `${ex.role} ${ex.summary} ${ex.highlights.join(" ")}`);
-    if (ex.photo) {
-      checkPublicAsset(`experience:${ex.id}.${ex.photo.id}`, ex.photo.src);
+    for (const photo of ex.photos ?? []) {
+      checkPublicAsset(`experience:${ex.id}.${photo.id}`, photo.src);
     }
   }
 
@@ -137,6 +137,9 @@ export function validatePortfolioData(publicDir = path.join(process.cwd(), "publ
     checkCopy(`beyond:${b.id}`, `${b.title} ${b.summary} ${b.details.join(" ")}`);
     if (b.photo) {
       checkPublicAsset(`beyond:${b.id}.${b.photo.id}`, b.photo.src);
+    }
+    for (const g of b.gallery ?? []) {
+      checkPublicAsset(`beyond:${b.id}.gallery.${g.id}`, g.src);
     }
   }
 

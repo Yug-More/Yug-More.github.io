@@ -22,13 +22,15 @@ Original photographs, UI captures, and research figures verified against reposit
 
 ## Event, Experience, Teaching, and Profile Photos
 - `public/images/profile/yug-portrait.webp`: Personal portrait from repo (`public/images/yug-professional.jpg`).
-- `public/images/hackathons/scoop-ai/*`: Scoop AI Hackathon (Nov 2025) stage and $5,000 2nd Place check photos showing Parallel.
-- `public/images/hackathons/trae-friends/*`: TRAE Friends @ Silicon Valley (Dec 2025) banner, stage pitch, and Official Winner photo showing Parallel.
-- `public/images/hackathons/sjsu-ibm/*`: SJSU x IBM Watson Orchestrate presentation photos showing AdvisrAI.
-- `public/images/hackathons/snowflake/*`: Llama Lounge Hackathon at Snowflake photos (associated with `Orq`).
-- `public/images/experience/ll-products/ll-products-plant.webp`: L&L Products facility photo showing visible L&L branding.
+- Event photos are assigned by the owner's original folder names (folder name = event), with EXIF stripped and re-encoded as WebP:
+  - `hackathons/trae-friends/*`: owner folder `trae friends` (TRAE Friends Hackathon, Dec 2025).
+  - `hackathons/sjsu-ibm/*`: owner folder `ibm` (SJSU x IBM Watson Orchestrate Hackathon, Oct 2025).
+  - `hackathons/daytona/*`: owner folder `daytona hackathon` (Daytona Hackathon, Nov 2025).
+  - `beyond/yc/*`: owner folder `yc` (Y Combinator; includes the YC x Google DeepMind Multimodal Frontier Hackathon slide).
+  - `beyond/spartup/*`: owner folder `finalist spartup incubator` (SpartUp Incubator finalist certificates).
+  - `beyond/industry-visits/*`: owner folders `experiences/google` and `experiences/meta tour`.
+  - `experience/ll-products/*`: owner folder `internship/L&L`.
+  - `hackathons/scoop-ai/*` and `hackathons/snowflake/*`: not in an owner folder; kept only because the photo itself shows Scoop AI Hackathon branding (prize check, guidebook poster) or the Snowflake mascot.
 - `public/images/teaching/python-multiplication-demo.webp`: Thumbnail from Yug's Python multiplication game teaching video (`1bIrfxvQa2X30kIQEyGr7SzCPwgR8HVzy`).
-- `public/images/beyond/spartup-certificate.webp`: SpartUp Incubator Certificate of Completion issued to Yug More (Mar 2026).
-- `public/images/beyond/yc-visit.webp`: Team photo in front of the Y Combinator sign (campus visit only).
 
 All published WebP images have EXIF metadata stripped. Public visibility does not grant third-party reuse rights.

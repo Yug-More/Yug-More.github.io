@@ -58,20 +58,24 @@ export function ExperienceSection() {
               </ul>
             </div>
 
-            {ll.photo && (
-              <figure style={{ margin: 0 }}>
-                <div className="exp-photo-frame">
-                  <img
-                    src={ll.photo.src}
-                    alt={ll.photo.alt}
-                    style={{ objectPosition: ll.photo.objectPosition }}
-                    loading="lazy"
-                  />
-                </div>
-                <figcaption style={{ marginTop: "0.5rem", fontSize: "0.8rem", color: "var(--muted)" }}>
-                  {ll.photo.caption}
-                </figcaption>
-              </figure>
+            {ll.photos && ll.photos.length > 0 && (
+              <div className="exp-photo-stack">
+                {ll.photos.map((photo) => (
+                  <figure key={photo.id} style={{ margin: 0 }}>
+                    <div className="exp-photo-frame" style={{ aspectRatio: photo.aspect.replace("/", " / ") }}>
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                        style={{ objectPosition: photo.objectPosition }}
+                        loading="lazy"
+                      />
+                    </div>
+                    <figcaption style={{ marginTop: "0.5rem", fontSize: "0.8rem", color: "var(--muted)" }}>
+                      {photo.caption}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
             )}
           </article>
 

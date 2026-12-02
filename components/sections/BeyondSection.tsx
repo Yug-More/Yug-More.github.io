@@ -18,7 +18,7 @@ export function BeyondSection() {
               Venture incubation, industry visits, and security hackathons.
             </h2>
             <p className="band-intro">
-              Verified artifacts and concise context separating incubator completions, ecosystem visits, and competitions—never conflating campus visits with employment or accelerator acceptance.
+              Photos and concise context separating incubator finalist recognition, ecosystem visits, and competitions—never conflating campus visits with employment or accelerator acceptance.
             </p>
           </div>
         </div>
@@ -26,7 +26,19 @@ export function BeyondSection() {
         <div className="beyond-grid">
           {beyondItems.map((item) => (
             <article key={item.id} className="beyond-card">
-              {item.photo ? (
+              {item.splitCover && item.gallery && item.gallery.length >= 2 ? (
+                <div className="media-4x3 media-split">
+                  {item.gallery.slice(0, 2).map((g) => (
+                    <img
+                      key={g.id}
+                      src={g.src}
+                      alt={g.alt}
+                      style={{ objectPosition: g.objectPosition ?? "center center" }}
+                      loading="lazy"
+                    />
+                  ))}
+                </div>
+              ) : item.photo ? (
                 <div className={`media-4x3 ${item.containCover ? "is-contain" : ""}`}>
                   <img
                     src={item.photo.src}
@@ -60,7 +72,7 @@ export function BeyondSection() {
                     className="quiet-button"
                     onClick={() => setSelected(item)}
                   >
-                    {item.photo ? "Inspect artifact & context +" : "Read context +"}
+                    {item.gallery && item.gallery.length > 1 ? `View photos & context (${item.gallery.length}) +` : item.photo ? "View photo & context +" : "Read context +"}
                   </button>
                 </div>
               </div>
@@ -77,7 +89,12 @@ export function BeyondSection() {
       >
         {selected && (
           <>
-            {selected.photo && <MediaGallery key={selected.id} images={[selected.photo]} />}
+            {(selected.gallery ?? (selected.photo ? [selected.photo] : [])).length > 0 && (
+              <MediaGallery
+                key={selected.id}
+                images={selected.gallery ?? (selected.photo ? [selected.photo] : [])}
+              />
+            )}
             <div className="modal-section">
               <h4>Context &amp; Scope</h4>
               <ul>
