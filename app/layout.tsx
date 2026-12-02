@@ -4,12 +4,14 @@ import { site } from "@/lib/site";
 import "./globals.css";
 import "./motion.css";
 import { MotionSystem } from "@/components/interactive/MotionSystem";
+import { ThemeProvider } from "@/components/interactive/ThemeProvider";
 
-const sans = localFont({ src: "./fonts/schibsted.woff2", variable: "--font-sans", display: "swap", weight: "400 900" });
-const serif = localFont({ src: [
-  { path: "./fonts/newsreader.woff2", style: "normal", weight: "200 800" },
-  { path: "./fonts/newsreader-italic.woff2", style: "italic", weight: "200 800" },
-], variable: "--font-serif", display: "swap" });
+const sans = localFont({
+  src: "./fonts/schibsted.woff2",
+  variable: "--font-sans",
+  display: "swap",
+  weight: "400 900",
+});
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://yug-more.github.io";
 
@@ -20,11 +22,15 @@ export const metadata: Metadata = {
   creator: site.name,
   keywords: [
     "Yug More",
+    "Yug Amol More",
     "San José State University",
     "computer science",
     "software engineer",
     "artificial intelligence",
+    "AI agents",
+    "Parallel",
     "SafetyLens",
+    "MemoryFence",
   ],
   ...(siteUrl
     ? {
@@ -45,7 +51,7 @@ export const metadata: Metadata = {
               url: "/images/yug-professional.jpg",
               width: 1200,
               height: 1800,
-              alt: "Professional portrait of Yug More",
+              alt: "Portrait of Yug More",
             },
           ],
         }
@@ -66,7 +72,7 @@ const personJsonLd = {
   name: "Yug More",
   alternateName: "Yug Amol More",
   email: site.email,
-  jobTitle: "Computer Science Student",
+  jobTitle: "Computer Science Student & Software Engineer",
   affiliation: {
     "@type": "CollegeOrUniversity",
     name: site.school,
@@ -82,15 +88,21 @@ const personJsonLd = {
     "Software engineering",
     "Artificial intelligence",
     "Machine learning",
+    "Agent security & provenance",
     "Full-stack development",
   ],
 };
+
+const themeInitScript = `(function(){try{var k="yug-theme";var t=localStorage.getItem(k);if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();`;
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
+    <html lang="en" className={sans.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
         <script
           type="application/ld+json"
@@ -99,8 +111,10 @@ export default function RootLayout({
         <a className="skip-link" href="#content">
           Skip to content
         </a>
-        <MotionSystem />
-        {children}
+        <ThemeProvider>
+          <MotionSystem />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

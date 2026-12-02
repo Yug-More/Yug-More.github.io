@@ -1,21 +1,15 @@
-# Release verification
+# Release & Redesign Verification
 
-November 4, 2026. Tested the actual `out/` static export over localhost.
+December 2, 2026. Verified against the static `out/` export served locally via Node HTTP and tested in headless Chromium (`google-chrome` + `playwright-core`) and Lighthouse `13.6.0`.
 
-- Clean `npm ci`, ESLint, TypeScript, production build and export validator passed. The release lockfile was regenerated from the manifest in an isolated directory after CI exposed missing optional runtime records.
-- Six portfolio routes plus a branded warm-white 404 fallback: home, résumé, Parallel, MemoryFence, MarketPulse, SafetyLens.
-- All six routes checked at 360, 390, 768 and 1440 px: no document horizontal overflow; correct titles and one h1 per page.
-- Desktop hero and Parallel case study, mobile SafetyLens and research text visually inspected.
-- Project Research filter changed the selected-work count from four to two.
-- MarketPulse controls changed from NASDAQ-100/1 to S&P 500/20; rendered metrics matched the saved CSV (historical mean RMSE 0.043674 ranks first for that cell).
-- Architecture disclosure opened with its component description.
-- Mobile menu opened and Escape closed it; expanded state updated correctly.
-- Body background verified as rgb(247,245,239); locally hosted fonts loaded.
-- Export validator checked 202 local link/asset references before the final architecture addition, all fragment targets, and prohibited content. Rerun count is printed by the command.
-- All pinned case-study evidence paths checked against the downloaded source revisions.
-- No GPA, telephone link or prohibited fall-detection image in exported pages. SafetyLens uses a labeled original architecture illustration.
-- No Lighthouse score or full independent accessibility certification is claimed. Keyboard controls, semantic structure, focus styling, touch targets and reduced-motion CSS were reviewed; browser checks are bounded functional/layout verification.
-
-The export validator also checks the 404 page and rejects the framework’s default dark-mode fallback.
-
-The GitHub Pages workflow runs lint, typecheck, build and export validation before deployment. Deployment result and live verification are reported in the completion message.
+- **Build & static checks**: `npm run lint` (0 errors; `no-img-element` warnings on `<img>` tags used intentionally for static export), `npm run typecheck` (0 errors), `npm run build` (12 static HTML routes + `sitemap.xml` + `404.html`), `npm run verify:export` (12 pages, 632 local links/assets, heading hierarchy, anchors, prohibited-content checks), and `npm test` (6/6 data and export integrity assertions) all pass.
+- **Browser functional checks**:
+  - Verified zero console errors, zero uncaught page errors, and zero failed local requests across `/`, `/about/`, `/resume/`, and all 8 `/projects/[slug]/` routes.
+  - Verified zero broken images (`complete && naturalWidth > 0`) after scrolling across every route.
+  - Verified zero horizontal document overflow (`scrollWidth <= innerWidth`) across `320, 375, 390, 430, 768, 1024, 1280, 1440, 1920` px.
+  - Verified light/dark theme toggle and `localStorage` persistence (`yug-theme`) across reload.
+  - Verified horizontal timeline navigation buttons, milestone detail modal + Escape close, project category filter, project detail modal + `MediaGallery` arrow navigation, research modals (`ProvenanceLab`, `ResultsExplorer`), Snowflake (`Orq`) detail modal, Teaching click-to-load video embed activation, mobile nav drawer open/Escape close, and `prefers-reduced-motion: reduce`.
+- **Lighthouse (`13.6.0` on localhost static export)**:
+  - Desktop (`--preset=desktop`): Performance `97`, Accessibility `100`, Best Practices `100`, SEO `100` (`FCP 0.3s`, `LCP 1.2s`, `TBT 0ms`, `CLS 0`).
+  - Mobile (default Moto G 4G throttling): Performance `79`, Accessibility `100`, Best Practices `100`, SEO `100` (`FCP 1.4s`, `SI 1.4s`, `LCP 5.6s`, `TBT 60ms`, `CLS 0`).
+- **Deployment guard**: `.github/workflows/pages.yml` runs on `push` to `main` and `workflow_dispatch` only; pushing a feature branch does not trigger GitHub Pages deployment.
