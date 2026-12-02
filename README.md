@@ -1,17 +1,20 @@
-# Yug More
+# Yug Amol More — Portfolio
 
-Portfolio published at [yug-more.github.io](https://yug-more.github.io/).
+Personal portfolio published at [yug-more.github.io](https://yug-more.github.io/).
 
-## Layout
+## Architecture & Layout
 
-- `app/` — page, layout, and styles
-- `components/layout/` — navigation, footer, and section frame
-- `components/sections/` — page sections
-- `lib/` — site content and links
-- `public/` — portrait and static files
-- `.github/workflows/` — builds the site and publishes it to GitHub Pages
+- `app/` — App Router static-export pages (`/`, `/about/`, `/resume/`, `/projects/[slug]/`, `/404`), global light/dark theme tokens (`globals.css`, `motion.css`), and local `Schibsted Grotesk` variable font (`app/fonts/schibsted.woff2`)
+- `components/layout/` — `Nav` (desktop + accessible mobile drawer + `ThemeToggle`), `Footer`, `Icons`
+- `components/sections/` — `Hero`, `AboutSection`, `JourneyTimeline`, `ProjectsSection`, `ResearchSection`, `HackathonsSection`, `TeachingSection`, `ExperienceSection`, `BeyondSection`, `ContactSection`, `ResultsExplorer`
+- `components/modals/` — `DetailModal` (focus trap, Escape, scroll lock, restore focus) and `MediaGallery` (thumbnail strip + keyboard Left/Right navigation)
+- `components/interactive/` — `ThemeProvider`, `HeroNetworkCanvas`, `ClickToLoadVideo`, `FlowWalkthrough`, `ProvenanceLab`, `MotionSystem`
+- `lib/` — typed portfolio records (`portfolio-data.ts`, `projects.ts`, `contributions.ts`, `connections.ts`, `walkthroughs.ts`, `site.ts`, `validate-portfolio.ts`)
+- `tests/` — static-export & portfolio data-integrity test suite (`tests/portfolio-integrity.test.mjs`)
+- `public/images/` — EXIF-stripped `.webp` photography, verified project UI screenshots, research SVGs, and `ATTRIBUTION.md`
+- `.github/workflows/pages.yml` — builds static export (`out/`) and deploys only on pushes to `main` (or manual `workflow_dispatch`)
 
-## Development and verification
+## Development and Verification
 
 ```sh
 npm ci
@@ -20,16 +23,9 @@ npm run lint
 npm run typecheck
 npm run build
 npm run verify:export
+npm test
 ```
 
-The production export is `out/`. GitHub Actions runs all four checks before publishing. Project routes use trailing slashes so GitHub Pages serves their `index.html` directly.
+`npm run build` outputs a static GitHub Pages bundle to `out/` with trailing slashes (`trailingSlash: true`) and unoptimized images (`images: { unoptimized: true }`).
 
-`lib/projects.ts` contains case-study content and revision-pinned sources; `lib/evidence.ts` tracks verification/disclosure decisions. `lib/market-results.json` reproduces the committed MarketPulse native metric rows. Original media provenance is recorded in `public/images/projects/ATTRIBUTION.md`. Fonts are locally hosted with their licenses in `app/fonts/`.
-
-See [the audit](docs/PORTFOLIO_AUDIT.md) for source revisions, corrected historical claims, evidence gaps and verification limits. Update evidence dates and source revisions together when reviewing project changes. Do not publish private employer/student materials or unsupported outcomes.
-
-## Interactive portfolio
-
-The hero sketch, research connections, timeline and optional case-study labs extend the existing static content. `lib/connections.ts` and `lib/walkthroughs.ts` hold the typed explanatory models. Optional case labs load when opened. The illustrations do not connect to live project backends.
-
-Motion uses shared timings in `lib/motion.ts` and `app/motion.css`, with system reduced-motion support and a footer override. Essential methods, results and evidence remain server-rendered; the knowledge map has a complete native list alternative. See [the enhancement report](docs/PHASE_2_IMPLEMENTATION.md) for the phase-by-phase implementation, evidence boundaries and verification limits.
+See `docs/PORTFOLIO_AUDIT.md` and `docs/QA.md` for source verification boundaries, corrected historical event classifications, and release verification notes.

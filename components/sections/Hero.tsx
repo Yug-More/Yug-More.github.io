@@ -1,40 +1,33 @@
-import Image from "next/image";
-import { site } from "@/lib/site";
+import Link from "next/link";
+import { profile } from "@/lib/portfolio-data";
+import { HeroNetworkCanvas } from "../interactive/HeroNetworkCanvas";
 
 export function Hero() {
   return (
-    <section className="hero" id="top" aria-labelledby="hero-title">
-      <div className="wrap hero-grid">
-        <div className="hero-copy">
-          <p className="kicker">Full-stack engineering · AI systems</p>
-          <h1 id="hero-title">{site.name}</h1>
-          <p className="hero-position">AI systems, machine learning<br />and the people who use them.</p>
-          <p className="hero-credentials">B.S. Computer Science · San José State University<br />Undergraduate Teaching Assistant · Head CS Tutor</p>
-          <p className="intro">
-            I build and study software that works with complex information: from collaborative AI tools to agent memory security and empirical machine-learning evaluation. At SJSU, I teach Python, Java and machine learning.
-          </p>
-          <div className="actions">
-            <a className="button button-primary" href="#projects">
-              Explore my work
-            </a>
-            <a className="button button-secondary" href={site.github} target="_blank" rel="noreferrer">
-              GitHub
-            </a>
-            <a className="text-link resume-link" href="#contact">Contact</a>
-          </div>
+    <section className="hero-banner" aria-label="Introduction">
+      <HeroNetworkCanvas />
+      <div className="hero-scrim" aria-hidden="true" />
+
+      <div className="wrap hero-content">
+        <p className="hero-eyebrow">San José State University · Computer Science · AI Systems</p>
+        <h1 className="hero-title">{profile.headline}</h1>
+        <p className="hero-subtitle">{profile.subheadline}</p>
+
+        <div className="hero-actions">
+          <a className="btn btn-hero-primary" href="#projects">
+            Explore projects
+          </a>
+          <a className="btn btn-hero-secondary" href="#journey">
+            View journey
+          </a>
+          <Link className="btn btn-hero-secondary" href="/resume/">
+            Resume
+          </Link>
         </div>
-        <figure className="portrait-frame">
-          <Image
-            src="/images/yug-professional.jpg"
-            alt="Professional portrait of Yug More"
-            width={1200}
-            height={1800}
-            priority
-            sizes="(max-width: 800px) 85vw, 380px"
-            className="portrait"
-          />
-          <figcaption className="portrait-caption">{site.location}</figcaption>
-        </figure>
+
+        <p className="hero-hint" aria-hidden="true">
+          Interactive canvas · move pointer or click to emit a provenance signal
+        </p>
       </div>
     </section>
   );
