@@ -179,6 +179,7 @@ describe("Portfolio data & static export integrity", () => {
       "snowflake-llama-lounge": [
         "/images/hackathons/snowflake/snowflake-presenting.webp",
         "/images/hackathons/snowflake/snowflake-demo-table.webp",
+        "/images/hackathons/snowflake/snowflake-ai-hub-sign.webp",
       ],
     };
     for (const [record, files] of Object.entries(evidenceBacked)) {

@@ -744,6 +744,15 @@ export const hackathonEvents: HackathonEvent[] = [
         fit: "contain",
         eventId: "snowflake-llama-lounge",
       },
+      {
+        id: "snowflake-gal-3",
+        src: "/images/hackathons/snowflake/snowflake-ai-hub-sign.webp",
+        alt: "Two people standing on either side of a large Silicon Valley AI Hub letter sign in front of a window overlooking the bay",
+        caption: "Standing with a teammate at the Silicon Valley AI Hub sign at the Llama Lounge Hackathon venue.",
+        aspect: "3/2",
+        fit: "contain",
+        eventId: "snowflake-llama-lounge",
+      },
     ],
     links: [
       { label: "Orq GitHub repository", url: "https://github.com/SeanAminov/Orq", kind: "github" },

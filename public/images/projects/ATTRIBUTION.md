@@ -30,7 +30,7 @@ Original photographs, UI captures, and research figures verified against reposit
   - `beyond/spartup/*`: owner folder `finalist spartup incubator` (SpartUp Incubator finalist certificates).
   - `beyond/industry-visits/*`: owner folders `experiences/google` and `experiences/meta tour`.
   - `experience/ll-products/*`: owner folder `internship/L&L`.
-  - `hackathons/scoop-ai/*` and `hackathons/snowflake/*`: not in an owner folder; kept only because the photo itself shows Scoop AI Hackathon branding (prize check, guidebook poster) or the Snowflake mascot.
+  - `hackathons/scoop-ai/*` and `hackathons/snowflake/*`: not in an owner folder; kept only because the photo itself shows Scoop AI Hackathon branding (prize check, guidebook poster) or the Snowflake mascot. `hackathons/snowflake/snowflake-ai-hub-sign.webp` (Silicon Valley AI Hub sign) was assigned to the Llama Lounge x Snowflake event by the owner's explicit confirmation.
 - `public/images/teaching/python-multiplication-demo.webp`: Thumbnail from Yug's Python multiplication game teaching video (`1bIrfxvQa2X30kIQEyGr7SzCPwgR8HVzy`).
 
 All published WebP images have EXIF metadata stripped. Public visibility does not grant third-party reuse rights.
