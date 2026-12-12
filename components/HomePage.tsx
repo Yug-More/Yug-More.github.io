@@ -254,7 +254,7 @@ export function HomePage() {
             <div className="lesson-player">
               <iframe
                 title="Building a Multiplication Game in Python — teaching sample"
-                src="https://drive.google.com/file/d/1bIrfxvQa2X30kIQEyGr7SzCPwgR8HVzy/preview"
+                src="https://drive.google.com/file/d/1bIrfxvQa2X30kIQEyGr7SzCPwgR8HVzy/preview?autoplay=1"
                 allow="autoplay; encrypted-media; fullscreen"
                 allowFullScreen
               />
