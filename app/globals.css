@@ -193,6 +193,47 @@ p { margin: 0; }
   outline-offset: -6px;
 }
 
+.flight-quote {
+  position: absolute;
+  z-index: 2;
+  top: 30%;
+  left: 50%;
+  width: max-content;
+  max-width: min(310px, calc(100% - 40px));
+  margin: 0;
+  padding: 9px 15px 10px;
+  border-left: 2px solid var(--gold);
+  border-radius: 2px;
+  color: var(--ink);
+  background: rgba(250, 249, 246, 0.86);
+  box-shadow: 0 5px 22px rgba(41, 44, 41, 0.07);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  line-height: 1.25;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  animation: flight-quote-right 3.4s cubic-bezier(0.2, 0.65, 0.25, 1) both;
+}
+
+.flight-quote[data-direction="left"] {
+  animation-name: flight-quote-left;
+}
+
+@keyframes flight-quote-right {
+  0% { opacity: 0; transform: translate(-50%, 7px) scale(0.97); }
+  14% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  72% { opacity: 0.9; transform: translate(calc(-50% - 65px), -19px); }
+  100% { opacity: 0; transform: translate(calc(-50% - 145px), -34px) scale(0.98); }
+}
+
+@keyframes flight-quote-left {
+  0% { opacity: 0; transform: translate(-50%, 7px) scale(0.97); }
+  14% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  72% { opacity: 0.9; transform: translate(calc(-50% + 65px), -19px); }
+  100% { opacity: 0; transform: translate(calc(-50% + 145px), -34px) scale(0.98); }
+}
+
 .flight-fallback {
   display: grid;
   place-items: center;
@@ -1244,6 +1285,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-o
   }
   .nav nav { margin-left: auto; gap: 12px; font-size: 0.86rem; }
   .flight { height: 210px; }
+  .flight-quote { top: 20%; max-width: min(250px, calc(100% - 32px)); }
   .intro {
     grid-template-columns: 1fr;
     width: min(100% - 32px, 640px);
@@ -1270,6 +1312,16 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-o
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .flight-quote {
+    animation: flight-quote-fade 3.4s ease-out both;
+    transform: translateX(-50%);
+  }
+
+  @keyframes flight-quote-fade {
+    0%, 100% { opacity: 0; }
+    14%, 72% { opacity: 1; }
+  }
+
   .reveal,
   .reveal.in,
   .frame img,

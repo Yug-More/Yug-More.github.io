@@ -20,6 +20,16 @@ type Craft = {
   roll: number;
 };
 
+type FlightQuote = { id: number; text: string; direction: "left" | "right" };
+
+const FLIGHT_QUOTES = [
+  "Curiosity is a good compass.",
+  "Small steps still move you forward.",
+  "Keep building. Your work matters.",
+  "Every attempt teaches you how to fly.",
+  "Let wonder lead the way.",
+];
+
 const REST: Craft = {
   x: 0,
   y: 0,
@@ -36,6 +46,17 @@ export function Airplane() {
   const stageRef = useRef<HTMLDivElement>(null);
   const launchRef = useRef<(power?: number) => void>(() => {});
   const [fallback, setFallback] = useState(false);
+  const [flightQuote, setFlightQuote] = useState<FlightQuote | null>(null);
+  const quoteIndex = useRef(0);
+  const quoteId = useRef(0);
+  const announceQuoteRef = useRef<(direction: number) => void>(() => {});
+
+  announceQuoteRef.current = (direction) => {
+    const text = FLIGHT_QUOTES[quoteIndex.current % FLIGHT_QUOTES.length];
+    quoteIndex.current += 1;
+    quoteId.current += 1;
+    setFlightQuote({ id: quoteId.current, text, direction: direction < 0 ? "left" : "right" });
+  };
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -52,9 +73,16 @@ export function Airplane() {
       const THREE = await import("three");
       if (dead) return;
       try {
-        dispose = mount(THREE, canvas, stage, launchRef, () => {
-          if (!dead) setFallback(true);
-        });
+        dispose = mount(
+          THREE,
+          canvas,
+          stage,
+          launchRef,
+          () => {
+            if (!dead) setFallback(true);
+          },
+          (direction) => announceQuoteRef.current(direction),
+        );
       } catch (error) {
         console.error("Airplane mount failed", error);
         if (!dead) setFallback(true);
@@ -93,6 +121,18 @@ export function Airplane() {
             }
           }}
         />
+      )}
+      {flightQuote && (
+        <p
+          key={flightQuote.id}
+          className="flight-quote"
+          data-direction={flightQuote.direction}
+          role="status"
+          aria-live="polite"
+          onAnimationEnd={() => setFlightQuote((current) => (current?.id === flightQuote.id ? null : current))}
+        >
+          {flightQuote.text}
+        </p>
       )}
       <p className="flight-hint">Drag and release to fly.</p>
       <button type="button" className="flight-launch" onClick={() => launchRef.current(1)}>
@@ -136,6 +176,7 @@ function mount(
   stage: HTMLDivElement,
   launchRef: { current: (power?: number) => void },
   onFail: () => void,
+  onFlight: (direction: number) => void,
 ) {
   let renderer: WebGLRenderer;
   try {
@@ -422,7 +463,10 @@ function mount(
       craft.y = 0;
       craft.pitch = REST.pitch;
       craft.roll = REST.roll;
-    } else spawnDust(8);
+    } else {
+      onFlight(Math.sign(craft.vx) || 1);
+      spawnDust(8);
+    }
   };
 
   launchRef.current = (power = 1) => {
@@ -437,6 +481,7 @@ function mount(
     craft.y = Math.max(craft.y, 0.14);
     mode = "fly";
     setFlightState("yes");
+    onFlight(Math.sign(craft.vx) || 1);
     spawnDust(10);
   };
 
