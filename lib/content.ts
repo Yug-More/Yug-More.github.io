@@ -29,7 +29,7 @@ export type Milestone = {
   story?: string;
 };
 
-export type Honor = { place: string; detail: string; note: string; logo?: string; logoAlt?: string; logoShape?: "seal" | "poster" };
+export type Honor = { place: string; detail: string; note: string; logo?: string; logoAlt?: string; logoShape?: "seal" | "word" | "poster" };
 
 export type Story = {
   id: string;
@@ -39,6 +39,7 @@ export type Story = {
   body: string;
   lane: "hackathon" | "valley" | "work";
   link?: { href: string; label: string };
+  videoLink?: { href: string; label: string };
   plate?: string;
   images: { src: string; alt: string; w: number; h: number }[];
 };
@@ -336,8 +337,8 @@ export const honors: Honor[] = [
   { place: "1st Place", detail: "TRAE Friends", note: "Parallel pitch · December 2025", logo: "/logos/trae.svg", logoAlt: "TRAE" },
   { place: "Two track awards", detail: "Continual Learning Hackathon", note: "Composio and Plivo voice · $3,000", logo: "/logos/continual-hackathon.png", logoAlt: "Continual Learning Hackathon official event artwork", logoShape: "poster" },
   { place: "2nd Place", detail: "SJSU × IBM Hackathon", note: "AdvisrAI · October 17, 2025", logo: "/logos/ibm.svg", logoAlt: "IBM" },
-  { place: "Team first", detail: "Executable World", note: "SafetyLens · AWS credits", logo: "/logos/executable-world.svg", logoAlt: "Executable World" },
-  { place: "Finalist", detail: "Silicon Valley Innovation Challenge", note: "November 2026", logo: "/logos/svic-badge.png", logoAlt: "Silicon Valley Innovation Challenge" },
+  { place: "Team first", detail: "Executable World", note: "SafetyLens · AWS credits", logo: "/logos/executable-world-event.jpg", logoAlt: "The Executable World 2026 hackathon poster", logoShape: "poster" },
+  { place: "Finalist", detail: "Silicon Valley Innovation Challenge", note: "November 2026", logo: "/logos/svic.png", logoAlt: "Silicon Valley Innovation Challenge at San José State University", logoShape: "word" },
   { place: "Finalist", detail: "SpartUp", note: "Student venture gathering", logo: "/logos/spartup.svg", logoAlt: "SpartUp" },
   { place: "Organizer", detail: "Cyber Hacks", note: "85 participants · Nov–Dec 2025", logo: "/logos/cyber-hacks.svg", logoAlt: "Cyber Hacks" },
 ];
@@ -546,7 +547,17 @@ export const stories: Story[] = [
     caption: "SafetyLens took team first, awarded as AWS credits.",
     body: "With Sean Aminov and Abhinavkrishna GS, I built SafetyLens for Executable World. The team placed first. The award was AWS credits.",
     link: { href: "/projects/safetylens/", label: "SafetyLens" },
+    videoLink: {
+      href: "https://www.linkedin.com/posts/yugmore13_hackathon-artificialintelligence-computervision-activity-7507927503395717120-ArCc",
+      label: "Watch our presentation on LinkedIn",
+    },
     images: [
+      {
+        src: "/journal/executable/01.jpg",
+        alt: "Yug presenting the SafetyLens fall-detection demo beside event screens; thumbnail from his LinkedIn presentation video.",
+        w: 1280,
+        h: 720,
+      },
       {
         src: "/projects/safetylens-overview.png",
         alt: "SafetyLens operations overview built for The Executable World.",

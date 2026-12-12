@@ -419,6 +419,13 @@ export function HomePage() {
                 <a href={story.link.href}>{story.link.label}</a>
               </p>
             ) : null}
+            {story.videoLink ? (
+              <p>
+                <a href={story.videoLink.href} target="_blank" rel="noreferrer">
+                  {story.videoLink.label}
+                </a>
+              </p>
+            ) : null}
             {story.images.length > 0 ? <StoryGallery key={story.id} images={story.images} /> : null}
           </>
         ) : null}
@@ -443,6 +450,16 @@ function JourneySheet({ item, story, onClose }: { item: Milestone; story?: Story
             <dt>Link</dt>
             <dd>
               <a href={story.link.href}>{story.link.label}</a>
+            </dd>
+          </div>
+        ) : null}
+        {story?.videoLink ? (
+          <div>
+            <dt>Presentation</dt>
+            <dd>
+              <a href={story.videoLink.href} target="_blank" rel="noreferrer">
+                {story.videoLink.label}
+              </a>
             </dd>
           </div>
         ) : null}
