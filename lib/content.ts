@@ -29,7 +29,7 @@ export type Milestone = {
   story?: string;
 };
 
-export type Honor = { place: string; detail: string; note: string; logo?: string; logoAlt?: string };
+export type Honor = { place: string; detail: string; note: string; logo?: string; logoAlt?: string; logoShape?: "seal" | "poster" };
 
 export type Story = {
   id: string;
@@ -334,7 +334,7 @@ export const honors: Honor[] = [
   { place: "Dean's Scholar", detail: "San José State University", note: "Fall 2023, Fall 2024, and Fall 2025", logo: "/logos/sjsu-clear.png", logoAlt: "San José State University" },
   { place: "2nd Place", detail: "Global Scoop AI Hackathon", note: "Parallel · $5,000 cash and $5,000 credits", logo: "/logos/scoop-ai.svg", logoAlt: "Scoop AI Hackathon" },
   { place: "1st Place", detail: "TRAE Friends", note: "Parallel pitch · December 2025", logo: "/logos/trae.svg", logoAlt: "TRAE" },
-  { place: "Two track awards", detail: "Continual Learning Hackathon", note: "Composio and Plivo voice · $3,000" },
+  { place: "Two track awards", detail: "Continual Learning Hackathon", note: "Composio and Plivo voice · $3,000", logo: "/logos/continual-hackathon.png", logoAlt: "Continual Learning Hackathon official event artwork", logoShape: "poster" },
   { place: "2nd Place", detail: "SJSU × IBM Hackathon", note: "AdvisrAI · October 17, 2025", logo: "/logos/ibm.svg", logoAlt: "IBM" },
   { place: "Team first", detail: "Executable World", note: "SafetyLens · AWS credits", logo: "/logos/executable-world.svg", logoAlt: "Executable World" },
   { place: "Finalist", detail: "Silicon Valley Innovation Challenge", note: "November 2026", logo: "/logos/svic-badge.png", logoAlt: "Silicon Valley Innovation Challenge" },

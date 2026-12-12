@@ -288,7 +288,7 @@ export function HomePage() {
           {honors.map((honor) => (
             <article key={honor.place + honor.detail}>
               {honor.logo ? (
-                <div className="mark">
+                <div className={`mark ${honor.logoShape ?? "seal"}`}>
                   <img src={honor.logo} alt={honor.logoAlt ?? ""} />
                 </div>
               ) : null}

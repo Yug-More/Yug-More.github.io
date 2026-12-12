@@ -1194,6 +1194,19 @@ figcaption { font-size: 0.88rem; margin: 8px 0 16px; }
   display: block;
 }
 
+.honors .mark.poster {
+  border-radius: 14px;
+  background: #202722;
+}
+
+.honors .mark.poster img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+}
+
 .honors article p { margin: 4px 0; }
 
 .honors article span { color: var(--muted); font-size: 0.86rem; }
