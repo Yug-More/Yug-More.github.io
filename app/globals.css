@@ -617,25 +617,29 @@ button.milestone:focus-visible .milestone-copy {
 
 .teach p { margin-top: 10px; max-width: 58ch; }
 
-.lesson {
-  position: relative;
+.lesson-card {
   display: grid;
-  align-content: end;
-  gap: 8px;
   width: 100%;
-  min-height: 260px;
-  padding: 22px 22px 24px;
-  border: 0;
-  text-align: left;
-  font: inherit;
-  text-decoration: none;
-  color: #faf9f6;
-  background: #1a1d1b;
-  border-radius: 4px;
-  overflow: hidden;
-  isolation: isolate;
-  cursor: pointer;
-  transition: transform 280ms var(--ease), box-shadow 280ms var(--ease);
+  gap: 12px;
+}
+
+.lesson-copy {
+  display: grid;
+  gap: 4px;
+}
+
+.lesson-copy span {
+  color: #8d7544;
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lesson-copy strong {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
 }
 
 .lesson-player {
@@ -652,64 +656,6 @@ button.milestone:focus-visible .milestone-copy {
   width: 100%;
   height: 100%;
   border: 0;
-}
-
-.lesson-close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  padding: 6px 10px;
-  border: 1px solid rgba(250, 249, 246, 0.45);
-  border-radius: 3px;
-  color: #faf9f6;
-  background: rgba(26, 29, 27, 0.82);
-  font: inherit;
-  font-size: 0.8rem;
-  cursor: pointer;
-}
-
-.lesson > img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 28%;
-  z-index: -2;
-}
-
-.lesson::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(20, 22, 20, 0.18) 0%, rgba(20, 22, 20, 0.78) 62%, rgba(20, 22, 20, 0.92) 100%);
-}
-
-.lesson:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 36px rgba(41, 44, 41, 0.16);
-}
-
-.lesson span:first-of-type {
-  color: #b39760;
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.lesson strong {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(1.4rem, 2vw, 1.8rem);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  max-width: 16ch;
-}
-
-.lesson em {
-  font-style: normal;
-  color: #d9d3c8;
-  font-size: 0.92rem;
 }
 
 .film {
@@ -738,8 +684,7 @@ button.milestone:focus-visible .milestone-copy {
   transition: transform 240ms var(--ease), background 240ms ease;
 }
 
-.film:hover .play,
-.lesson:hover .play {
+.film:hover .play {
   transform: translate(-50%, -50%) scale(1.06);
   background: #fff;
 }
@@ -1330,7 +1275,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-o
   .frame img,
   .shot img,
   .milestone-copy,
-  .lesson,
   .yc-film,
   .honors article,
   .story[open],
