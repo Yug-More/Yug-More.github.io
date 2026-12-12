@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Continual Learning Hackathon">
-  <title>Continual Learning Hackathon</title>
-  <circle cx="48" cy="48" r="48" fill="#16121C"/>
-  <path d="M48 22a26 26 0 0 1 22.5 39.1" fill="none" stroke="#A882FF" stroke-width="7" stroke-linecap="round"/>
-  <path d="M48 74a26 26 0 0 1-22.5-39.1" fill="none" stroke="#FF8C42" stroke-width="7" stroke-linecap="round"/>
-  <path d="M66 54l8 8-12 2z" fill="#A882FF"/>
-  <path d="M30 42l-8-8 12-2z" fill="#FF8C42"/>
-  <circle cx="48" cy="48" r="7" fill="#FFFFFF"/>
-</svg>
