@@ -20,6 +20,7 @@ export function HomePage() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [story, setStory] = useState<Story | null>(null);
   const [journey, setJourney] = useState<Milestone | null>(null);
+  const [teachingVideoPlaying, setTeachingVideoPlaying] = useState(false);
   const [navPinned, setNavPinned] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
 
@@ -249,25 +250,39 @@ export function HomePage() {
               mentor six tutors. One lesson walks through building a multiplication game in Python.
             </p>
           </div>
-          <a
-            className="lesson"
-            href="https://drive.google.com/file/d/1bIrfxvQa2X30kIQEyGr7SzCPwgR8HVzy/view"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <img
-              src="/video/teaching.jpg"
-              alt="Yug explaining a Python multiplication game at the whiteboard"
-              width={800}
-              height={450}
-            />
-            <span>Python lesson</span>
-            <strong>Building a Multiplication Game in Python</strong>
-            <em>Watch the recording</em>
-            <span className="play" aria-hidden="true">
-              ▶
-            </span>
-          </a>
+          {teachingVideoPlaying ? (
+            <div className="lesson-player">
+              <iframe
+                title="Building a Multiplication Game in Python — teaching sample"
+                src="https://drive.google.com/file/d/1bIrfxvQa2X30kIQEyGr7SzCPwgR8HVzy/preview"
+                allow="autoplay; encrypted-media; fullscreen"
+                allowFullScreen
+              />
+              <button
+                className="lesson-close"
+                type="button"
+                onClick={() => setTeachingVideoPlaying(false)}
+                aria-label="Close teaching video"
+              >
+                Close
+              </button>
+            </div>
+          ) : (
+            <button className="lesson" type="button" onClick={() => setTeachingVideoPlaying(true)}>
+              <img
+                src="/video/teaching.jpg"
+                alt="Yug explaining a Python multiplication game at the whiteboard"
+                width={800}
+                height={450}
+              />
+              <span>Python lesson</span>
+              <strong>Building a Multiplication Game in Python</strong>
+              <em>Play the lesson here</em>
+              <span className="play" aria-hidden="true">
+                ▶
+              </span>
+            </button>
+          )}
         </div>
       </section>
 
