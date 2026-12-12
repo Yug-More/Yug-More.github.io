@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Scoop AI Hackathon">
+  <title>Scoop AI Hackathon</title>
+  <circle cx="48" cy="48" r="48" fill="#0B0B0B"/>
+  <!-- Official Scoop icon (cyan) -->
+  <g transform="translate(18,28) scale(1.55)">
+    <path fill="#A8EFFF" d="M18.874 20C8.465 20 0 11.511 0 1.073h3.882c0 8.287 6.723 15.03 14.987 15.03S33.855 9.36 33.855 1.072h3.882C37.737 11.511 29.272 20 18.863 20z"/>
+    <path fill="#A8EFFF" d="M15.9 0H12.02v5.518H15.9zM22.589 0h-3.882v5.518h3.882z"/>
+  </g>
+</svg>

@@ -27,7 +27,16 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
-      - run: npm run verify:export
+      - name: Verify static export
+        run: |
+          test -s out/index.html
+          test -s out/404.html
+          test -s out/projects/index.html
+          for project in memoryfence marketpulse parallel safetylens orq; do
+            test -s "out/projects/$project/index.html"
+          done
+          test -s out/resume/Yug-Amol-More-Resume.pdf
+          test -s out/video/teaching.jpg
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

@@ -4,13 +4,10 @@ import path from "node:path";
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
-  turbopack: {
-    root: path.join(process.cwd()),
-  },
-  images: {
-    unoptimized: true,
-  },
+  images: { unoptimized: true },
+  reactStrictMode: true,
   poweredByHeader: false,
+  outputFileTracingRoot: path.join(process.cwd()),
 };
 
 export default nextConfig;

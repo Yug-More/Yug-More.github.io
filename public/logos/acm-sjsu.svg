@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="ACM CS SJSU">
+  <title>ACM at SJSU</title>
+  <!-- wordmark -->
+  <g font-family="Arial Black, Helvetica Black, Helvetica Neue, Arial, sans-serif" font-weight="900">
+    <text x="8" y="118" font-size="108" fill="#186090" letter-spacing="-3">acm</text>
+    <text x="28" y="178" font-size="48" fill="#E0B848" letter-spacing="2" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700">sjsu</text>
+  </g>
+  <!-- diamond mark -->
+  <g transform="translate(228 36)">
+    <path d="M54 6 L102 54 L54 102 L6 54 Z" fill="none" stroke="#186090" stroke-width="16" stroke-linejoin="round"/>
+    <path d="M72 36 L102 54 L72 72" fill="none" stroke="#E0B848" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="54" y="60" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#E0B848">-cs-</text>
+  </g>
+</svg>

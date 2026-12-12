@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="AI and Machine Learning Club">
+  <title>AI &amp; Machine Learning Club</title>
+  <!-- A -->
+  <path fill="#A8A0F8" d="M28 108 L72 12 L116 108 H92 L84 88 H60 L52 108 Z M66 64 H78 L72 48 Z"/>
+  <!-- I -->
+  <path fill="#A8A0F8" d="M148 12 H212 V36 H196 V84 H212 V108 H148 V84 H164 V36 H148 Z"/>
+  <!-- M as node graph -->
+  <g fill="none" stroke="#E06800" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36 220 V140 L72 180 L108 140 V220"/>
+  </g>
+  <g fill="#F0B800">
+    <circle cx="36" cy="140" r="10"/><circle cx="36" cy="180" r="10"/><circle cx="36" cy="220" r="10"/>
+    <circle cx="72" cy="180" r="10"/>
+    <circle cx="108" cy="140" r="10"/><circle cx="108" cy="180" r="10"/><circle cx="108" cy="220" r="10"/>
+  </g>
+  <g fill="none" stroke="#E06800" stroke-width="6">
+    <circle cx="36" cy="140" r="14"/><circle cx="36" cy="180" r="14"/><circle cx="36" cy="220" r="14"/>
+    <circle cx="72" cy="180" r="14"/>
+    <circle cx="108" cy="140" r="14"/><circle cx="108" cy="180" r="14"/><circle cx="108" cy="220" r="14"/>
+  </g>
+  <!-- L as chart -->
+  <path fill="#E06800" d="M148 140 H172 V196 H220 V220 H148 Z"/>
+  <g fill="none" stroke="#E06800" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round">
+    <path d="M180 150 Q196 168 212 155"/>
+    <path d="M180 168 Q198 182 212 172"/>
+    <path d="M180 186 Q198 198 212 188"/>
+  </g>
+  <g fill="#F0B800">
+    <circle cx="186" cy="156" r="3.5"/><circle cx="200" cy="162" r="3.5"/><circle cx="210" cy="152" r="3.5"/>
+    <circle cx="192" cy="176" r="3"/><circle cx="208" cy="180" r="3"/>
+  </g>
+</svg>

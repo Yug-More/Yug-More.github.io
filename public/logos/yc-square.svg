@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Y Combinator">
+  <title>Y Combinator</title>
+  <!-- Official YC orange square + white Y (Simple Icons geometry) -->
+  <rect width="256" height="256" rx="18" fill="#F26522"/>
+  <path fill="#FFFFFF" d="M74.144 62.89l43.862 82.219v54.001h16.888v-52.997l44.246-83.223h-18.656l-26.208 52.001c-3.968 7.946-7.339 15.296-7.339 15.296s-3.168-7.552-6.944-15.296L92.864 62.89H74.144z"/>
+</svg>

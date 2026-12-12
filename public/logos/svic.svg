@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Silicon Valley Innovation Challenge">
+  <title>Silicon Valley Innovation Challenge</title>
+  <circle cx="48" cy="48" r="48" fill="#0F172A"/>
+  <path d="M48 22 L70 70 H26 Z" fill="none" stroke="#F8FAFC" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="48" cy="52" r="6" fill="#38BDF8"/>
+</svg>

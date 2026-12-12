@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://yug-more.github.io/sitemap.xml

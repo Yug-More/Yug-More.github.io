@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 140" role="img" aria-label="L&amp;L Products">
+  <title>L&amp;L Products</title>
+  <g transform="translate(8 12) scale(0.40)">
+    <polygon points="253.83 167.84 253.83 234.86 54 234.86 54 38.01 121.02 38.01 121.02 167.84 253.83 167.84" fill="#ee3124"/>
+    <polygon points="201.92 246.75 201.92 283.97 0 283.97 0 84.9 39.85 84.9 39.85 246.75 201.92 246.75" fill="#ee3124"/>
+    <rect x="145.98" y="0" width="153.11" height="149.91" fill="#ee3124"/>
+  </g>
+  <text x="150" y="88" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="52" font-weight="700" fill="#231F20">L&amp;L Products</text>
+  <text x="492" y="48" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" fill="#231F20">®</text>
+</svg>

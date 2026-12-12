@@ -1,105 +1,54 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
-import { site } from "@/lib/site";
+import { Fraunces, Outfit } from "next/font/google";
 import "./globals.css";
-import "./motion.css";
-import { MotionSystem } from "@/components/interactive/MotionSystem";
 
-const sans = localFont({ src: "./fonts/schibsted.woff2", variable: "--font-sans", display: "swap", weight: "400 900" });
-const serif = localFont({ src: [
-  { path: "./fonts/newsreader.woff2", style: "normal", weight: "200 800" },
-  { path: "./fonts/newsreader-italic.woff2", style: "italic", weight: "200 800" },
-], variable: "--font-serif", display: "swap" });
+const display = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-display",
+});
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://yug-more.github.io";
+const sans = Outfit({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-sans",
+});
 
 export const metadata: Metadata = {
-  title: site.title,
-  description: site.description,
-  authors: [{ name: site.name }],
-  creator: site.name,
-  keywords: [
-    "Yug More",
-    "San José State University",
-    "computer science",
-    "software engineer",
-    "artificial intelligence",
-    "SafetyLens",
-  ],
-  ...(siteUrl
-    ? {
-        metadataBase: new URL(siteUrl),
-        alternates: { canonical: "/" },
-      }
-    : {}),
+  metadataBase: new URL("https://yug-more.github.io"),
+  title: {
+    default: "Yug Amol More",
+    template: "%s · Yug Amol More",
+  },
+  description:
+    "Computer science student at San José State University working on agent memory, machine learning evaluation, teaching, and software built with other people.",
   openGraph: {
-    title: site.title,
-    description: site.description,
+    title: "Yug Amol More",
+    description:
+      "Computer science at San José State University. Research, products, teaching, and a photographic journal.",
+    url: "https://yug-more.github.io/",
+    images: [{ url: "/portrait/yug-professional.jpg", width: 1200, height: 1800, alt: "Portrait of Yug Amol More" }],
     type: "website",
-    locale: "en_US",
-    siteName: site.name,
-    ...(siteUrl
-      ? {
-          images: [
-            {
-              url: "/images/yug-professional.jpg",
-              width: 1200,
-              height: 1800,
-              alt: "Professional portrait of Yug More",
-            },
-          ],
-        }
-      : {}),
   },
-  twitter: {
-    card: siteUrl ? "summary_large_image" : "summary",
-    title: site.title,
-    description: site.description,
-    ...(siteUrl ? { images: ["/images/yug-professional.jpg"] } : {}),
-  },
-  robots: { index: true, follow: true },
 };
 
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Yug More",
-  alternateName: "Yug Amol More",
-  email: site.email,
-  jobTitle: "Computer Science Student",
-  affiliation: {
-    "@type": "CollegeOrUniversity",
-    name: site.school,
-  },
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "San José",
-    addressRegion: "CA",
-    addressCountry: "US",
-  },
-  sameAs: [site.github, site.linkedin],
-  knowsAbout: [
-    "Software engineering",
-    "Artificial intelligence",
-    "Machine learning",
-    "Full-stack development",
-  ],
-};
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Yug Amol More",
+    url: "https://yug-more.github.io/",
+    email: "yugmore20@gmail.com",
+    sameAs: ["https://github.com/Yug-More", "https://www.linkedin.com/in/yugmore13"],
+    affiliation: {
+      "@type": "CollegeOrUniversity",
+      name: "San José State University",
+    },
+  };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
-        <a className="skip-link" href="#content">
-          Skip to content
-        </a>
-        <MotionSystem />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}
       </body>
     </html>
