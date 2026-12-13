@@ -291,6 +291,19 @@ export function HomePage() {
               <h3>{honor.place}</h3>
               <p>{honor.detail}</p>
               <span>{honor.note}</span>
+              {honor.story ? (
+                <button
+                  type="button"
+                  className="honor-photos"
+                  onClick={() => {
+                    const item = stories.find((entry) => entry.id === honor.story);
+                    if (item) openStory(item);
+                  }}
+                  aria-label={`View photos: ${honor.place}`}
+                >
+                  View photos <span aria-hidden="true">↗</span>
+                </button>
+              ) : null}
             </article>
           ))}
         </div>
@@ -350,7 +363,7 @@ export function HomePage() {
         <div className="band-head">
           <div>
             <h2 id="valley-title">Silicon Valley</h2>
-            <p>Industry visits with ACM SJSU.</p>
+            <p>Conference and campus moments from the Bay Area technology community.</p>
           </div>
           <div className="rail-controls">
             <button type="button" onClick={() => scrollRail(valleyRef.current, -1)} aria-label="Previous visits">

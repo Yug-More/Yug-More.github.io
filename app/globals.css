@@ -1260,6 +1260,25 @@ figcaption { font-size: 0.88rem; margin: 8px 0 16px; }
 .honors article p { margin: 4px 0; }
 
 .honors article span { color: var(--muted); font-size: 0.86rem; }
+.honors article .honor-photos {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 7px 11px;
+  border: 1px solid rgba(41, 44, 41, 0.14);
+  border-radius: 999px;
+  color: var(--ink);
+  background: #faf8f2;
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background 180ms var(--ease), border-color 180ms var(--ease);
+}
+.honors article .honor-photos:hover {
+  background: #f1ecdf;
+  border-color: rgba(41, 44, 41, 0.28);
+}
 .pitch img:last-child { width: 140px; }
 .pitch strong { display: block; font-family: var(--font-display), Georgia, serif; font-weight: 500; }
 

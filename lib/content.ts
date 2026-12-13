@@ -29,7 +29,7 @@ export type Milestone = {
   story?: string;
 };
 
-export type Honor = { place: string; detail: string; note: string; logo?: string; logoAlt?: string; logoShape?: "seal" | "word" | "poster" };
+export type Honor = { place: string; detail: string; note: string; logo?: string; logoAlt?: string; logoShape?: "seal" | "word" | "poster"; story?: string };
 
 export type Story = {
   id: string;
@@ -271,6 +271,7 @@ export const milestones: Milestone[] = [
     org: "University Housing",
     role: "Resident Advisor",
     when: "Jul 2024 – May 2026",
+    story: "resident-advisor",
     text: "Supported a residential community through day-to-day advising, programs, and student concerns.",
   },
   {
@@ -331,7 +332,7 @@ export const milestones: Milestone[] = [
 ];
 
 export const honors: Honor[] = [
-  { place: "President's Scholar", detail: "San José State University", note: "Spring 2024 and Spring 2026", logo: "/logos/sjsu-clear.png", logoAlt: "San José State University" },
+  { place: "President's Scholar", detail: "San José State University", note: "Spring 2024 and Spring 2026", logo: "/logos/sjsu-clear.png", logoAlt: "San José State University", story: "presidents-scholar" },
   { place: "Dean's Scholar", detail: "San José State University", note: "Fall 2023, Fall 2024, and Fall 2025", logo: "/logos/sjsu-clear.png", logoAlt: "San José State University" },
   { place: "2nd Place", detail: "Global Scoop AI Hackathon", note: "Parallel · $5,000 cash and $5,000 credits", logo: "/logos/scoop-ai.svg", logoAlt: "Scoop AI Hackathon" },
   { place: "1st Place", detail: "TRAE Friends", note: "Parallel pitch · December 2025", logo: "/logos/trae.svg", logoAlt: "TRAE" },
@@ -344,6 +345,43 @@ export const honors: Honor[] = [
 ];
 
 export const stories: Story[] = [
+  {
+    id: "resident-advisor",
+    lane: "work",
+    title: "Resident Advisor",
+    when: "July 2024 – May 2026",
+    caption: "A look back at my time with University Housing at San José State University.",
+    body: "As a Resident Advisor with University Housing, I supported a residential community through day-to-day advising, programs, and student concerns. These photographs capture the role and the people-facing work that accompanied my studies.",
+    images: [
+      { src: "/journal/resident-advisor/01.jpg", alt: "Yug in a University Housing Resident Advisor shirt in a residence hall corridor.", w: 1800, h: 2400 },
+      { src: "/journal/resident-advisor/02.jpg", alt: "Yug wearing a San José State University Housing Services shirt and name badge.", w: 1587, h: 2247 },
+    ],
+  },
+  {
+    id: "sdc24",
+    lane: "valley",
+    title: "Samsung Developer Conference 2024",
+    when: "October 3, 2024",
+    caption: "Attending Samsung Developer Conference 2024 (SDC24) in San Jose.",
+    body: "I attended Samsung Developer Conference 2024 (SDC24) at the San Jose McEnery Convention Center. These photographs capture the developer conference exhibits and event floor.",
+    images: [
+      { src: "/journal/sdc24/01.jpg", alt: "Yug at a Samsung SmartThings exhibit during SDC24.", w: 1800, h: 1350 },
+      { src: "/journal/sdc24/02.jpg", alt: "Yug at a Samsung developer conference exhibit on the SDC24 floor.", w: 1800, h: 2400 },
+      { src: "/journal/sdc24/03.jpg", alt: "Yug wearing an SDC24 badge beside the Samsung Developer Conference welcome display.", w: 1800, h: 2245 },
+    ],
+  },
+  {
+    id: "presidents-scholar",
+    lane: "work",
+    title: "President's Scholar",
+    when: "San José State University · Honors Convocation",
+    caption: "A moment celebrating the President's Scholar award at San José State University.",
+    body: "These photographs mark a meaningful academic milestone: receiving the President's Scholar award at San José State University. One captures the Honors Convocation stage; the other is from the President's Scholar photo display.",
+    images: [
+      { src: "/journal/presidents-scholar/01.jpg", alt: "Yug at the San José State University Honors Convocation stage.", w: 1800, h: 2400 },
+      { src: "/journal/presidents-scholar/02.jpg", alt: "Yug at a President's Scholar Honors Convocation photo display at San José State University.", w: 1800, h: 2500 },
+    ],
+  },
   {
     id: "google",
     lane: "valley",
