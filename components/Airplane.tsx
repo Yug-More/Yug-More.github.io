@@ -23,11 +23,11 @@ type Craft = {
 type FlightQuote = { id: number; text: string; direction: "left" | "right" };
 
 const FLIGHT_QUOTES = [
-  "A little kindness can brighten someone's day.",
-  "We all grow one small step at a time.",
-  "There is joy in learning as we go.",
-  "May your day hold a little joy.",
-  "May we make room for hope and wonder.",
+  "Kindness can brighten someone's day.",
+  "We grow one step at a time.",
+  "Learning is better together.",
+  "Make room for little joys.",
+  "Hope grows when we share it.",
 ];
 
 const REST: Craft = {
@@ -129,16 +129,20 @@ export function Airplane() {
           data-direction={flightQuote.direction}
           role="status"
           aria-live="polite"
-          onAnimationEnd={() => setFlightQuote((current) => (current?.id === flightQuote.id ? null : current))}
+          onAnimationEnd={(event) => {
+            if (event.target === event.currentTarget) {
+              setFlightQuote((current) => (current?.id === flightQuote.id ? null : current));
+            }
+          }}
           aria-label={flightQuote.text}
         >
-          {flightQuote.text.split(" ").map((word, index, words) => (
+          {flightQuote.text.split(" ").map((word, index) => (
             <span
               className="flight-quote-word"
               key={`${flightQuote.id}-${index}`}
               style={{ "--word-index": index } as CSSProperties}
             >
-              {word}{index < words.length - 1 ? "\u00a0" : ""}
+              {word}
             </span>
           ))}
         </p>
