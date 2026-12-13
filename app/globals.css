@@ -198,40 +198,50 @@ p { margin: 0; }
   z-index: 2;
   top: 30%;
   left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   width: max-content;
-  max-width: min(310px, calc(100% - 40px));
+  max-width: min(240px, calc(100% - 36px));
   margin: 0;
-  padding: 9px 15px 10px;
-  border-left: 2px solid var(--gold);
-  border-radius: 2px;
+  padding: 3px 5px;
   color: var(--ink);
-  background: rgba(250, 249, 246, 0.86);
-  box-shadow: 0 5px 22px rgba(41, 44, 41, 0.07);
   font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(1rem, 2vw, 1.3rem);
-  line-height: 1.25;
+  font-size: clamp(0.72rem, 1.2vw, 0.86rem);
+  line-height: 1.5;
   text-align: center;
   pointer-events: none;
   opacity: 0;
-  animation: flight-quote-right 3.4s cubic-bezier(0.2, 0.65, 0.25, 1) both;
+  animation: flight-quote-life 4s ease-out both;
 }
 
-.flight-quote[data-direction="left"] {
-  animation-name: flight-quote-left;
+.flight-quote-word {
+  display: inline-block;
+  opacity: 0;
+  animation: flight-word-right 2.7s cubic-bezier(0.2, 0.65, 0.25, 1) both;
+  animation-delay: calc(var(--word-index) * 150ms);
 }
 
-@keyframes flight-quote-right {
-  0% { opacity: 0; transform: translate(-50%, 7px) scale(0.97); }
-  14% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-  72% { opacity: 0.9; transform: translate(calc(-50% - 65px), -19px); }
-  100% { opacity: 0; transform: translate(calc(-50% - 145px), -34px) scale(0.98); }
+.flight-quote[data-direction="left"] .flight-quote-word {
+  animation-name: flight-word-left;
 }
 
-@keyframes flight-quote-left {
-  0% { opacity: 0; transform: translate(-50%, 7px) scale(0.97); }
-  14% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-  72% { opacity: 0.9; transform: translate(calc(-50% + 65px), -19px); }
-  100% { opacity: 0; transform: translate(calc(-50% + 145px), -34px) scale(0.98); }
+@keyframes flight-quote-life {
+  0%, 100% { opacity: 0; }
+  8%, 78% { opacity: 1; }
+}
+
+@keyframes flight-word-right {
+  0% { opacity: 0; transform: translate(0, 5px); }
+  15% { opacity: 0.82; }
+  100% { opacity: 0; transform: translate(-52px, -22px); }
+}
+
+@keyframes flight-word-left {
+  0% { opacity: 0; transform: translate(0, 5px); }
+  15% { opacity: 0.82; }
+  100% { opacity: 0; transform: translate(52px, -22px); }
 }
 
 .flight-fallback {
@@ -1313,13 +1323,16 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-o
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .flight-quote {
-    animation: flight-quote-fade 3.4s ease-out both;
-    transform: translateX(-50%);
+    animation: flight-quote-life 4s ease-out both;
+  }
+  .flight-quote-word,
+  .flight-quote[data-direction="left"] .flight-quote-word {
+    animation-name: flight-quote-word-fade;
+    animation-duration: 1ms;
   }
 
-  @keyframes flight-quote-fade {
-    0%, 100% { opacity: 0; }
-    14%, 72% { opacity: 1; }
+  @keyframes flight-quote-word-fade {
+    to { opacity: 0.82; }
   }
 
   .reveal,

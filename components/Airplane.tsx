@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { WebGLRenderer } from "three";
 
 /**
@@ -23,11 +23,11 @@ type Craft = {
 type FlightQuote = { id: number; text: string; direction: "left" | "right" };
 
 const FLIGHT_QUOTES = [
-  "Curiosity is a good compass.",
-  "Small steps still move you forward.",
-  "Keep building. Your work matters.",
-  "Every attempt teaches you how to fly.",
-  "Let wonder lead the way.",
+  "May today bring a little more light.",
+  "Kindness makes the world feel brighter.",
+  "Keep going; good things are growing.",
+  "There is always room for joy.",
+  "Share a little wonder wherever you go.",
 ];
 
 const REST: Craft = {
@@ -130,8 +130,17 @@ export function Airplane() {
           role="status"
           aria-live="polite"
           onAnimationEnd={() => setFlightQuote((current) => (current?.id === flightQuote.id ? null : current))}
+          aria-label={flightQuote.text}
         >
-          {flightQuote.text}
+          {flightQuote.text.split(" ").map((word, index, words) => (
+            <span
+              className="flight-quote-word"
+              key={`${flightQuote.id}-${index}`}
+              style={{ "--word-index": index } as CSSProperties}
+            >
+              {word}{index < words.length - 1 ? "\u00a0" : ""}
+            </span>
+          ))}
         </p>
       )}
       <p className="flight-hint">Drag and release to fly.</p>
