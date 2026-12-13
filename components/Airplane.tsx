@@ -28,6 +28,11 @@ const FLIGHT_QUOTES = [
   "Joy grows when shared.",
   "Keep a little wonder.",
   "Together, we grow.",
+  "Curiosity makes code better.",
+  "Build technology for people.",
+  "Small ideas still matter.",
+  "Good tools open doors.",
+  "Let's make useful things.",
 ];
 
 const REST: Craft = {
