@@ -234,13 +234,13 @@ p { margin: 0; }
 
 @keyframes flight-word-right {
   0% { opacity: 0; transform: translate(0, 5px); }
-  15% { opacity: 0.82; }
+  15% { opacity: 0.94; }
   100% { opacity: 0; transform: translate(-52px, -22px); }
 }
 
 @keyframes flight-word-left {
   0% { opacity: 0; transform: translate(0, 5px); }
-  15% { opacity: 0.82; }
+  15% { opacity: 0.94; }
   100% { opacity: 0; transform: translate(52px, -22px); }
 }
 
@@ -1332,7 +1332,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-o
   }
 
   @keyframes flight-quote-word-fade {
-    to { opacity: 0.82; }
+    to { opacity: 0.94; }
   }
 
   .reveal,
