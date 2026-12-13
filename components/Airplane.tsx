@@ -23,11 +23,11 @@ type Craft = {
 type FlightQuote = { id: number; text: string; direction: "left" | "right" };
 
 const FLIGHT_QUOTES = [
-  "Kindness can brighten someone's day.",
-  "We grow one step at a time.",
-  "Learning is better together.",
-  "Make room for little joys.",
-  "Hope grows when we share it.",
+  "Kindness travels far.",
+  "One step is enough.",
+  "Joy grows when shared.",
+  "Keep a little wonder.",
+  "Together, we grow.",
 ];
 
 const REST: Craft = {

@@ -199,10 +199,10 @@ p { margin: 0; }
   top: 30%;
   left: 50%;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
-  column-gap: 0.32em;
-  row-gap: 0.08em;
+  column-gap: 0.44em;
+  white-space: nowrap;
   width: max-content;
   max-width: min(280px, calc(100% - 36px));
   margin: 0;
@@ -225,7 +225,7 @@ p { margin: 0; }
   display: inline-block;
   opacity: 0;
   animation: flight-word-reveal 320ms ease-out both;
-  animation-delay: calc(var(--word-index) * 180ms);
+  animation-delay: calc(var(--word-index) * 240ms);
 }
 
 @keyframes flight-quote-right {
