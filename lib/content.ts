@@ -346,6 +346,18 @@ export const honors: Honor[] = [
 
 export const stories: Story[] = [
   {
+    id: "tesla-fremont",
+    lane: "valley",
+    title: "Tesla Fremont Factory",
+    when: "November 2023",
+    caption: "Visiting Tesla's Fremont Factory alongside fellow San José State students.",
+    body: "In November 2023, I visited Tesla's Fremont Factory with fellow San José State students. These photographs capture our group outside the factory and a moment from the visit.",
+    images: [
+      { src: "/journal/tesla-fremont/01.jpg", alt: "Yug with fellow San José State students outside Tesla's Fremont Factory.", w: 1800, h: 2400 },
+      { src: "/journal/tesla-fremont/02.jpg", alt: "Yug outside the Tesla Fremont Factory building.", w: 1636, h: 2181 },
+    ],
+  },
+  {
     id: "resident-advisor",
     lane: "work",
     title: "Resident Advisor",
