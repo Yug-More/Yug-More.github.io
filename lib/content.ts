@@ -365,8 +365,8 @@ export const stories: Story[] = [
     caption: "A look back at my time with University Housing at San José State University.",
     body: "As a Resident Advisor with University Housing, I supported a residential community through day-to-day advising, programs, and student concerns. These photographs capture the role and the people-facing work that accompanied my studies.",
     images: [
-      { src: "/journal/resident-advisor/01.jpg", alt: "Yug in a University Housing Resident Advisor shirt in a residence hall corridor.", w: 1800, h: 2400 },
       { src: "/journal/resident-advisor/02.jpg", alt: "Yug wearing a San José State University Housing Services shirt and name badge.", w: 1587, h: 2247 },
+      { src: "/journal/resident-advisor/01.jpg", alt: "Yug in a University Housing Resident Advisor shirt in a residence hall corridor.", w: 1800, h: 2400 },
     ],
   },
   {
